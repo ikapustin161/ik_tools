@@ -1,12 +1,18 @@
 # IK Materials
 
-[Русский](#русский) · 0.8.2 · Houdini 21 · macOS
+[Русский](#русский) · 0.8.2 · Tested in Houdini FX 21.0.792 · macOS · Python 3.11.7 · PySide6
 
 Browse and assign Redshift materials without leaving your current network.
 
 <img src="preview.png" width="410" alt="IK Materials">
 
 See Redshift Material Builders from `/mat` in a compact list. Organize finishes by group and color, then open a shader in a separate editor.
+
+### How to open
+
+**Pane tab.** Click **+** on the tab strip and choose **New Pane Tab Type → IK Materials**. You need a compatible Redshift installation to create and edit materials.
+
+If the tab is missing from the list, open **Python Panel** from the same menu and select **IK Materials** in its toolbar.
 
 ### Features
 
@@ -32,19 +38,25 @@ Windows bindings are for testing and remain unverified. LMB, MMB and RMB mean le
 
 ### Installation and compatibility
 
-macOS · Houdini 21.0 · Python 3.11. Requires Redshift. Install `ik_materials` using the [setup guide](../../README.md). [License](../../LICENSE).
+Requires Redshift. Install `ik_materials` using the [setup guide](../../README.md). [License](../../LICENSE).
 
 ---
 
 ## Русский
 
-**IK Materials** · 0.8.2 · Houdini 21 · macOS
+**IK Materials** · 0.8.2 · Проверено в Houdini FX 21.0.792 · macOS · Python 3.11.7 · PySide6
 
 Список и назначение материалов Redshift без перехода в другую сеть.
 
 <img src="preview.png" width="410" alt="IK Materials">
 
 Панель показывает Redshift Material Builder из `/mat`. Разложите материалы по группам, отметьте цветом и откройте нужный шейдер в отдельном редакторе.
+
+### Как открыть
+
+**Вкладка.** Нажмите **+** в строке вкладок и выберите **New Pane Tab Type → IK Materials**. Для создания и редактирования материалов нужен совместимый Redshift.
+
+Если вкладки нет в списке, откройте **Python Panel** в том же меню и выберите **IK Materials** в верхней части панели.
 
 ### Возможности
 
@@ -70,4 +82,4 @@ Windows указан для предстоящей проверки. LMB, MMB и
 
 ### Установка и совместимость
 
-macOS · Houdini 21.0 · Python 3.11. Нужен Redshift. Подключите `ik_materials` по [инструкции](../../README.md#русский). [Лицензия](../../LICENSE).
+Нужен Redshift. Подключите `ik_materials` по [инструкции](../../README.md#русский). [Лицензия](../../LICENSE).

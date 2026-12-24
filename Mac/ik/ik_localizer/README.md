@@ -1,12 +1,18 @@
 # IK Localizer
 
-[Русский](#русский) · 0.1.2 · Houdini 21 · macOS
+[Русский](#русский) · 0.1.2 · Tested in Houdini FX 21.0.792 · macOS · Python 3.11.7 · PySide6
 
 Find missing assets and repair references before moving a scene.
 
 <img src="preview.png" width="880" alt="IK Localizer">
 
 The Assets tab shows file paths, sequences and missing frames. Refs lists node references in parameters, expressions and code. The example flags a missing geometry file.
+
+### How to open
+
+**Pane tab.** Click **+** on the tab strip and choose **New Pane Tab Type → IK Localizer**. Open a saved scene and refresh the asset list.
+
+If the tab is missing from the list, open **Python Panel** from the same menu and select **IK Localizer** in its toolbar.
 
 ### Features
 
@@ -30,19 +36,25 @@ Windows bindings are for testing and remain unverified. LMB, MMB and RMB mean le
 
 ### Installation and compatibility
 
-macOS · Houdini 21.0 · Python 3.11. Install `ik_localizer` using the [setup guide](../../README.md). [License](../../LICENSE).
+Install `ik_localizer` using the [setup guide](../../README.md). [License](../../LICENSE).
 
 ---
 
 ## Русский
 
-**IK Localizer** · 0.1.2 · Houdini 21 · macOS
+**IK Localizer** · 0.1.2 · Проверено в Houdini FX 21.0.792 · macOS · Python 3.11.7 · PySide6
 
 Ищет потерянные файлы и помогает подготовить сцену к переносу.
 
 <img src="preview.png" width="880" alt="IK Localizer">
 
 На вкладке Assets видны пути, последовательности и пропуски кадров. Refs показывает ссылки на ноды в параметрах, выражениях и коде. В примере не найден файл геометрии.
+
+### Как открыть
+
+**Вкладка.** Нажмите **+** в строке вкладок и выберите **New Pane Tab Type → IK Localizer**. Откройте сохранённую сцену и обновите список файлов.
+
+Если вкладки нет в списке, откройте **Python Panel** в том же меню и выберите **IK Localizer** в верхней части панели.
 
 ### Возможности
 
@@ -66,4 +78,4 @@ Windows указан для предстоящей проверки. LMB, MMB и
 
 ### Установка и совместимость
 
-macOS · Houdini 21.0 · Python 3.11. Подключите `ik_localizer` по [инструкции](../../README.md#русский). [Лицензия](../../LICENSE).
+Подключите `ik_localizer` по [инструкции](../../README.md#русский). [Лицензия](../../LICENSE).

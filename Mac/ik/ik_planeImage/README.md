@@ -1,12 +1,16 @@
 # IK Plane Image
 
-[Русский](#русский) · 0.1.1 · Houdini 21 · macOS
+[Русский](#русский) · 0.1.1 · Tested in Houdini FX 21.0.792 · macOS · Python 3.11.7 · PySide6
 
 Drop an image into a network to build a textured plane.
 
 <img src="preview.png" width="420" alt="IK Plane Image">
 
 Each image becomes an editable Grid → Reverse → UV Texture → UV Quick Shade chain. The plane faces +Z and keeps the original aspect ratio. Its longer edge measures two scene units.
+
+### How to open
+
+**Network Editor.** Drag an image from Finder onto empty space in an OBJ or SOP network. The drop creates the plane. There is no separate panel.
 
 ### Features
 
@@ -29,19 +33,23 @@ Windows bindings are for testing and remain unverified. LMB, MMB and RMB mean le
 
 ### Installation and compatibility
 
-macOS · Houdini 21.0 · Python 3.11. Install `ik_planeImage` using the [setup guide](../../README.md). [License](../../LICENSE).
+Install `ik_planeImage` using the [setup guide](../../README.md). [License](../../LICENSE).
 
 ---
 
 ## Русский
 
-**IK Plane Image** · 0.1.1 · Houdini 21 · macOS
+**IK Plane Image** · 0.1.1 · Проверено в Houdini FX 21.0.792 · macOS · Python 3.11.7 · PySide6
 
 Создаёт плоскость с текстурой при перетаскивании изображения в сеть.
 
 <img src="preview.png" width="420" alt="IK Plane Image">
 
 Для каждой картинки появляется редактируемая цепочка Grid → Reverse → UV Texture → UV Quick Shade. Плоскость обращена к +Z и сохраняет пропорции. Длинная сторона равна двум единицам сцены.
+
+### Как открыть
+
+**Network Editor.** Перетащите изображение из Finder на свободное место в сети OBJ или SOP. Плоскость создаётся при отпускании файла. Отдельной панели нет.
 
 ### Возможности
 
@@ -64,4 +72,4 @@ Windows указан для предстоящей проверки. LMB, MMB и
 
 ### Установка и совместимость
 
-macOS · Houdini 21.0 · Python 3.11. Подключите `ik_planeImage` по [инструкции](../../README.md#русский). [Лицензия](../../LICENSE).
+Подключите `ik_planeImage` по [инструкции](../../README.md#русский). [Лицензия](../../LICENSE).

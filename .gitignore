@@ -13,6 +13,11 @@
 !Mac/ik/ik_*/README.md
 !Mac/ik/ik_*/preview.png
 !Mac/ik/ik_timeline/dope-sheet.png
+!Mac/ik/ik_controls/arrange.png
+!Mac/ik/ik_controls/small.png
+!Mac/ik/ik_controls/large.png
+!Mac/ik/ik_controls/scale-small.png
+!Mac/ik/ik_controls/scale-large.png
 **/__pycache__/
 **/templates/
 **/library/

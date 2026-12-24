@@ -1,21 +1,41 @@
 # IK Controls
 
-[Русский](#русский) · 3.10 · Houdini 21 · macOS
+[Русский](#русский) · 3.10 · Tested in Houdini FX 21.0.792 · macOS · Python 3.11.7 · PySide6
 
-Bring parameters from different nodes into a single control panel.
+Use one panel to resize an object, adjust the camera lens and change the color and intensity of a light.
 
-<img src="preview.png" width="680" alt="IK Controls">
+<img src="preview.png" width="760" alt="Ring, camera and light controls in one panel">
 
-A camera rig and a hero object can share one panel. The source parameters link to controls on `/obj/Controls`, so changing a value updates the original object.
+### How to open
 
-### Features
+- **Pane tab.** Click **+** next to the pane tabs and choose **New Pane Tab Type → IK Controls**.
+- **Floating window.** Right-click a parameter label in **Parameters** or a node in the **Network Editor** and choose **IK Controls → Open Panel**.
 
-Promote one parameter, a selection or a whole tab. Arrange groups by node, rename controls and jump back to a source. The picture shows Arrange mode.
+If the tab is missing from the list, open **Python Panel** from the same menu and select **IK Controls** in its toolbar.
 
-### Quick start
+### Build the panel shown above
 
-1. Right-click a parameter label and choose **IK Controls → Add to Controls**. Repeat on another object.
-2. Choose **IK Controls → Open Panel**. Drag another parameter label onto the strip at the top. Use **Remove from Controls** to return values and animation to their sources before removing the tool.
+The panel starts empty in a new scene. This example uses a torus object named **Ring**, a camera and a light.
+
+1. Select **Ring**. In **Parameters**, drag the **Uniform Scale** label onto **Drop parameters here** at the top of IK Controls. You can also right-click the label and choose **IK Controls → Add to Controls**.
+2. Add **Rotate** from Ring, **Focal Length** and **Translate** from the camera, then **Intensity** and **Color** from the light. Rows are grouped by node by default. If grouping is off, choose **IK Controls → Group Controls by Node** in the parameter menu.
+3. In IK Controls, drag the **Uniform Scale** slider or type a value and press **Enter**. The two views below use the same camera angle. Only the scale changes.
+4. Type **50** in **Focal Length** to set a 50 mm lens. Click the **Color** swatch to choose a light color and drag **Intensity** to adjust brightness.
+
+| Uniform Scale · 0.55 | Uniform Scale · 1 |
+|---|---|
+| ![Scale set to 0.55](scale-small.png) | ![Scale set to 1](scale-large.png) |
+| ![Ring at 55 percent](small.png) | ![Ring at full size](large.png) |
+
+Houdini stores the controls on `/obj/Controls`. In this example, the original scale on `/obj/Ring` reads `ch("/obj/Controls/Ring_scale")`. You can keep editing the ring from the panel while working on a different node.
+
+### Arrange the controls
+
+Click **Arrange** at the right of the drop strip (shown as **…** below). Drag groups or individual controls to reorder them. Right-click a control to rename it. Click the same button again to return to the sliders and fields.
+
+<img src="arrange.png" width="510" alt="Arrange mode showing controls grouped under Ring, Camera and Key_Light">
+
+You can also add several parameters or a whole tab. Use **Go to Source Node** to find the original. Before deleting the Controls node, use **IK Controls → Remove from Controls** on linked parameters to return their values and animation to the original nodes.
 
 ### Controls and shortcuts
 
@@ -29,28 +49,48 @@ Windows bindings are for testing and remain unverified. LMB, MMB and RMB mean le
 
 ### Installation and compatibility
 
-macOS · Houdini 21.0 · Python 3.11. Install `ik_controls` using the [setup guide](../../README.md). [License](../../LICENSE).
+Install `ik_controls` using the [setup guide](../../README.md). [License](../../LICENSE).
 
 ---
 
 ## Русский
 
-**IK Controls** · 3.10 · Houdini 21 · macOS
+**IK Controls** · 3.10 · Проверено в Houdini FX 21.0.792 · macOS · Python 3.11.7 · PySide6
 
-Собирает параметры разных нод в одной панели.
+В одной панели можно изменить размер объекта, настроить фокусное расстояние камеры, яркость и цвет света.
 
-<img src="preview.png" width="680" alt="IK Controls">
+<img src="preview.png" width="760" alt="Управление кольцом, камерой и светом в одной панели">
 
-Камерой и главным объектом можно управлять из одного места. Исходные параметры ссылаются на контролы ноды `/obj/Controls`, поэтому изменения сразу видны на объектах.
+### Как открыть
 
-### Возможности
+- **Вкладка.** Нажмите **+** рядом с вкладками и выберите **New Pane Tab Type → IK Controls**.
+- **Отдельное окно.** Нажмите правой кнопкой на название параметра в **Parameters** или на ноду в **Network Editor** и выберите **IK Controls → Open Panel**.
 
-Выносите один параметр, несколько параметров или целую вкладку. Группируйте их по нодам, переименовывайте и переходите к источнику. На снимке открыт режим Arrange.
+Если вкладки нет в списке, откройте **Python Panel** в том же меню и выберите **IK Controls** в верхней части панели.
 
-### Как пользоваться
+### Как собрать панель со скриншота
 
-1. Нажмите правой кнопкой на подпись параметра и выберите **IK Controls → Add to Controls**. Повторите на другом объекте.
-2. Выберите **IK Controls → Open Panel**. Перетащите ещё один параметр на верхнюю полоску. Перед удалением инструмента команда **Remove from Controls** вернёт исходникам значения и анимацию.
+В новой сцене панель изначально пустая. В примере используются тор с именем **Ring**, камера и источник света.
+
+1. Выберите **Ring**. В **Parameters** захватите мышью название **Uniform Scale** и перетащите его на полоску **Drop parameters here** вверху IK Controls. Можно также нажать правой кнопкой на название и выбрать **IK Controls → Add to Controls**.
+2. Добавьте **Rotate** с объекта Ring, **Focal Length** и **Translate** с камеры, затем **Intensity** и **Color** с источника света. По умолчанию параметры сгруппированы по нодам. Если группировка отключена, выберите **IK Controls → Group Controls by Node** в контекстном меню параметра.
+3. В IK Controls потяните ползунок **Uniform Scale** или введите значение и нажмите **Enter**. На снимках ниже ракурс один и тот же. Меняется только масштаб кольца.
+4. Введите **50** в поле **Focal Length**, чтобы установить фокусное расстояние 50 мм. Нажмите на образец **Color**, чтобы выбрать цвет света, и отрегулируйте яркость ползунком **Intensity**.
+
+| Uniform Scale · 0,55 | Uniform Scale · 1 |
+|---|---|
+| ![Масштаб 0,55](scale-small.png) | ![Масштаб 1](scale-large.png) |
+| ![Кольцо при масштабе 55 процентов](small.png) | ![Кольцо в полный размер](large.png) |
+
+Houdini хранит контролы на ноде `/obj/Controls`. В этом примере параметр масштаба на `/obj/Ring` получает значение через `ch("/obj/Controls/Ring_scale")`. Даже если выбрать другую ноду, размер кольца по-прежнему можно менять из панели.
+
+### Как настроить порядок
+
+Нажмите **Arrange** справа от полоски для перетаскивания. На скриншоте кнопка выглядит как **…**. Перетащите группу или отдельный контрол на нужное место. Для переименования нажмите правой кнопкой на контрол. Повторное нажатие **Arrange** вернёт поля и ползунки.
+
+<img src="arrange.png" width="510" alt="В режиме Arrange параметры сгруппированы по нодам Ring, Camera и Key_Light">
+
+Можно добавлять сразу несколько параметров или целую вкладку. Команда **Go to Source Node** открывает исходную ноду. Перед удалением ноды Controls верните значения и анимацию исходным нодам через **IK Controls → Remove from Controls** на связанных параметрах.
 
 ### Управление и горячие клавиши
 
@@ -64,4 +104,4 @@ Windows указан для предстоящей проверки. LMB, MMB и
 
 ### Установка и совместимость
 
-macOS · Houdini 21.0 · Python 3.11. Подключите `ik_controls` по [инструкции](../../README.md#русский). [Лицензия](../../LICENSE).
+Подключите `ik_controls` по [инструкции](../../README.md#русский). [Лицензия](../../LICENSE).

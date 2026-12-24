@@ -1,12 +1,16 @@
 # IK Light Handles
 
-[Русский](#русский) · 0.3.0 · Houdini 21 · macOS
+[Русский](#русский) · 0.3.0 · Tested in Houdini FX 21.0.792 · macOS · Python 3.11.7 · PySide6
 
 Position, aim and resize lights directly in the OBJ viewport.
 
 <img src="preview.png" width="880" alt="IK Light Handles">
 
 Grab the yellow frame to size an area light. Use the axis arrows to move it and the rings to rotate it. The yellow tip points the light at a target.
+
+### How to open
+
+**Scene View.** At the object level (`/obj`), select a supported area light such as a Grid light. Handles appear automatically in the viewport. There is no separate panel.
 
 ### Features
 
@@ -30,19 +34,23 @@ Windows bindings are for testing and remain unverified. LMB, MMB and RMB mean le
 
 ### Installation and compatibility
 
-macOS · Houdini 21.0 · Python 3.11. Install `ik_light_handles` using the [setup guide](../../README.md). [License](../../LICENSE).
+Install `ik_light_handles` using the [setup guide](../../README.md). [License](../../LICENSE).
 
 ---
 
 ## Русский
 
-**IK Light Handles** · 0.3.0 · Houdini 21 · macOS
+**IK Light Handles** · 0.3.0 · Проверено в Houdini FX 21.0.792 · macOS · Python 3.11.7 · PySide6
 
 Перемещение, наведение и изменение размера света во вьюпорте OBJ.
 
 <img src="preview.png" width="880" alt="IK Light Handles">
 
 Жёлтая рамка меняет размер источника, стрелки двигают его вдоль осей, кольца вращают. Жёлтый кончик отвечает за наведение.
+
+### Как открыть
+
+**Scene View.** На уровне объектов (`/obj`) выберите совместимый площадной источник света, например Grid. Манипуляторы появятся прямо во вьюпорте. Отдельной панели нет.
 
 ### Возможности
 
@@ -66,4 +74,4 @@ Windows указан для предстоящей проверки. LMB, MMB и
 
 ### Установка и совместимость
 
-macOS · Houdini 21.0 · Python 3.11. Подключите `ik_light_handles` по [инструкции](../../README.md#русский). [Лицензия](../../LICENSE).
+Подключите `ik_light_handles` по [инструкции](../../README.md#русский). [Лицензия](../../LICENSE).

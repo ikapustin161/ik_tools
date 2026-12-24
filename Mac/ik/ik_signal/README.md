@@ -1,12 +1,18 @@
 # IK Signal
 
-[Русский](#русский) · 0.1.6 · Houdini 21 · macOS
+[Русский](#русский) · 0.1.6 · Tested in Houdini FX 21.0.792 · macOS · Python 3.11.7 · PySide6
 
 Animate a parameter with a base curve and stacked modifiers.
 
 <img src="preview.png" width="440" alt="IK Signal">
 
 Add a pulse to scale or give a camera a subtle drift. The graph shows the combined result, individual components and the current frame.
+
+### How to open
+
+**Pane tab.** Click **+** on the tab strip and choose **New Pane Tab Type → IK Signal**. To start from a parameter, right-click its label and choose **IK Signal → Add Signal**. You can also open the editor with **IK Signal → Open IK Signal**.
+
+If the tab is missing from the list, open **Python Panel** from the same menu and select **IK Signal** in its toolbar.
 
 ### Features
 
@@ -30,19 +36,25 @@ Windows bindings are for testing and remain unverified. LMB, MMB and RMB mean le
 
 ### Installation and compatibility
 
-macOS · Houdini 21.0 · Python 3.11. Install `ik_signal` using the [setup guide](../../README.md). [License](../../LICENSE).
+Install `ik_signal` using the [setup guide](../../README.md). [License](../../LICENSE).
 
 ---
 
 ## Русский
 
-**IK Signal** · 0.1.6 · Houdini 21 · macOS
+**IK Signal** · 0.1.6 · Проверено в Houdini FX 21.0.792 · macOS · Python 3.11.7 · PySide6
 
 Анимирует параметр с помощью базовой кривой и набора модификаторов.
 
 <img src="preview.png" width="440" alt="IK Signal">
 
 Добавьте пульсацию масштаба или лёгкое покачивание камеры. На графике видны итоговое движение, отдельные компоненты и текущий кадр.
+
+### Как открыть
+
+**Вкладка.** Нажмите **+** в строке вкладок и выберите **New Pane Tab Type → IK Signal**. Чтобы начать с параметра, нажмите правой кнопкой на его название и выберите **IK Signal → Add Signal**. Открыть редактор из этого же меню можно командой **Open IK Signal**.
+
+Если вкладки нет в списке, откройте **Python Panel** в том же меню и выберите **IK Signal** в верхней части панели.
 
 ### Возможности
 
@@ -66,4 +78,4 @@ Windows указан для предстоящей проверки. LMB, MMB и
 
 ### Установка и совместимость
 
-macOS · Houdini 21.0 · Python 3.11. Подключите `ik_signal` по [инструкции](../../README.md#русский). [Лицензия](../../LICENSE).
+Подключите `ik_signal` по [инструкции](../../README.md#русский). [Лицензия](../../LICENSE).

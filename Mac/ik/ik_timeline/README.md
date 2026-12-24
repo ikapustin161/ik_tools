@@ -1,12 +1,18 @@
 # IK Timeline
 
-[Русский](#русский) · 0.3.12 · Houdini 21 · macOS
+[Русский](#русский) · 0.3.12 · Tested in Houdini FX 21.0.792 · macOS · Python 3.11.7 · PySide6
 
 Edit native Houdini keyframes in a Dope Sheet and an F-Curve editor.
 
 <img src="preview.png" width="880" alt="IK Timeline">
 
 Shift a camera move in time, then shape its acceleration without switching tools. The same keys appear in Houdini’s Animation Editor.
+
+### How to open
+
+**Pane tab.** Click **+** on the tab strip and choose **New Pane Tab Type → IK Timeline**. Select an animated object, move the pointer over the panel and press **Shift+H** to frame the keys.
+
+If the tab is missing from the list, open **Python Panel** from the same menu and select **IK Timeline** in its toolbar.
 
 ### Features
 
@@ -39,19 +45,25 @@ Windows bindings are for testing and remain unverified. LMB, MMB and RMB mean le
 
 ### Installation and compatibility
 
-macOS · Houdini 21.0 · Python 3.11. Install `ik_timeline` using the [setup guide](../../README.md). [License](../../LICENSE).
+Install `ik_timeline` using the [setup guide](../../README.md). [License](../../LICENSE).
 
 ---
 
 ## Русский
 
-**IK Timeline** · 0.3.12 · Houdini 21 · macOS
+**IK Timeline** · 0.3.12 · Проверено в Houdini FX 21.0.792 · macOS · Python 3.11.7 · PySide6
 
 Редактор штатных ключей Houdini с режимами Dope Sheet и F-Curve.
 
 <img src="preview.png" width="880" alt="IK Timeline">
 
 Сдвиньте движение камеры по времени, затем настройте ускорение по кривой. Те же ключи видны в Animation Editor Houdini.
+
+### Как открыть
+
+**Вкладка.** Нажмите **+** в строке вкладок и выберите **New Pane Tab Type → IK Timeline**. Выделите объект с анимацией, наведите курсор на панель и нажмите **Shift+H**, чтобы увидеть все ключи.
+
+Если вкладки нет в списке, откройте **Python Panel** в том же меню и выберите **IK Timeline** в верхней части панели.
 
 ### Возможности
 
@@ -84,4 +96,4 @@ Windows указан для предстоящей проверки. LMB, MMB и
 
 ### Установка и совместимость
 
-macOS · Houdini 21.0 · Python 3.11. Подключите `ik_timeline` по [инструкции](../../README.md#русский). [Лицензия](../../LICENSE).
+Подключите `ik_timeline` по [инструкции](../../README.md#русский). [Лицензия](../../LICENSE).

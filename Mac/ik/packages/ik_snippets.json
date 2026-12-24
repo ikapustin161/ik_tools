@@ -1,0 +1,6 @@
+{
+    "env": [
+        {"IK_SNIPPETS": "$HOUDINI_PACKAGE_PATH/../ik_snippets"}
+    ],
+    "hpath": "$IK_SNIPPETS"
+}

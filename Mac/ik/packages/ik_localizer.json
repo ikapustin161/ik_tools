@@ -1,0 +1,6 @@
+{
+    "env": [
+        {"IK_LOCALIZER": "$HOUDINI_PACKAGE_PATH/../ik_localizer"}
+    ],
+    "hpath": "$IK_LOCALIZER"
+}

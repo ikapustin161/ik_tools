@@ -1,0 +1,27 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<pythonPanelDocument>
+  <!-- IK Timeline: Cinema 4D-style Dope Sheet / F-Curve editor -->
+  <interface name="ik_timeline" label="IK Timeline" icon="CHANNELS_graph" showNetworkNavigationBar="false" help_url="">
+    <script><![CDATA[
+import ik_timeline.ui.panel as _ikt_panel
+
+_widget = None
+
+
+def onCreateInterface():
+    global _widget
+    _widget = _ikt_panel.TimelinePanel()
+    return _widget
+
+
+def onDestroyInterface():
+    global _widget
+    if _widget is not None:
+        _widget.shutdown()
+    _widget = None
+]]></script>
+    <includeInPaneTabMenu menu_position="0" create_separator="false"/>
+    <includeInToolbarMenu menu_position="0" create_separator="false"/>
+    <help><![CDATA[]]></help>
+  </interface>
+</pythonPanelDocument>

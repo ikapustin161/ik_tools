@@ -1,0 +1,202 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!-- IK Controls: RMB on a parameter -> IK Controls -->
+<menuDocument>
+  <menu>
+    <subMenu id="ik_controls_menu">
+      <label>IK Controls</label>
+      <insertAtIndex>0</insertAtIndex>
+
+      <scriptItem id="ik_controls_add">
+        <label>Add to Controls</label>
+        <context>
+          <expression><![CDATA[
+import ik_controls
+return ik_controls.ctx_add(kwargs)]]></expression>
+        </context>
+        <scriptCode><![CDATA[
+import ik_controls
+ik_controls.menu_add(kwargs)]]></scriptCode>
+      </scriptItem>
+      <subMenu id="ik_controls_add_folder">
+        <label>Add to Folder</label>
+        <context>
+          <expression><![CDATA[
+import ik_controls
+return ik_controls.ctx_add(kwargs)]]></expression>
+        </context>
+        <scriptMenuStripDynamic id="ik_controls_add_folder_items">
+          <contentsScriptCode><![CDATA[
+import ik_controls
+return ik_controls.folder_menu(kwargs)]]></contentsScriptCode>
+          <scriptCode><![CDATA[
+import ik_controls
+ik_controls.menu_add_to_folder(kwargs)]]></scriptCode>
+        </scriptMenuStripDynamic>
+      </subMenu>
+      <scriptItem id="ik_controls_add_list">
+        <label>Add Parameters...</label>
+        <context>
+          <expression><![CDATA[
+import ik_controls
+return ik_controls.ctx_add(kwargs)]]></expression>
+        </context>
+        <scriptCode><![CDATA[
+import ik_controls
+ik_controls.menu_add_from_list(kwargs)]]></scriptCode>
+      </scriptItem>
+      <scriptItem id="ik_controls_add_tab">
+        <label>Add Whole Tab</label>
+        <context>
+          <expression><![CDATA[
+import ik_controls
+return ik_controls.ctx_add_tab(kwargs)]]></expression>
+        </context>
+        <scriptCode><![CDATA[
+import ik_controls
+ik_controls.menu_add_tab(kwargs)]]></scriptCode>
+      </scriptItem>
+      <scriptItem id="ik_controls_remove">
+        <label>Remove from Controls</label>
+        <context>
+          <expression><![CDATA[
+import ik_controls
+return ik_controls.ctx_remove(kwargs)]]></expression>
+        </context>
+        <scriptCode><![CDATA[
+import ik_controls
+ik_controls.menu_remove(kwargs)]]></scriptCode>
+      </scriptItem>
+      <scriptItem id="ik_controls_link_copied">
+        <label>Link to Copied Parameter</label>
+        <context>
+          <expression><![CDATA[
+import ik_controls
+return ik_controls.ctx_link_copied(kwargs)]]></expression>
+        </context>
+        <scriptCode><![CDATA[
+import ik_controls
+ik_controls.menu_link_copied(kwargs)]]></scriptCode>
+      </scriptItem>
+      <scriptItem id="ik_controls_rename">
+        <label>Rename...</label>
+        <context>
+          <expression><![CDATA[
+import ik_controls
+return ik_controls.ctx_rename(kwargs)]]></expression>
+        </context>
+        <scriptCode><![CDATA[
+import ik_controls
+ik_controls.menu_rename(kwargs)]]></scriptCode>
+      </scriptItem>
+
+      <separatorItem/>
+
+      <subMenu id="ik_controls_move_folder">
+        <label>Move to Folder</label>
+        <context>
+          <expression><![CDATA[
+import ik_controls
+return ik_controls.ctx_folder(kwargs)]]></expression>
+        </context>
+        <scriptMenuStripDynamic id="ik_controls_move_folder_items">
+          <contentsScriptCode><![CDATA[
+import ik_controls
+return ik_controls.folder_menu(kwargs)]]></contentsScriptCode>
+          <scriptCode><![CDATA[
+import ik_controls
+ik_controls.menu_move_to_folder(kwargs)]]></scriptCode>
+        </scriptMenuStripDynamic>
+      </subMenu>
+      <scriptItem id="ik_controls_rename_folder">
+        <label>Rename Folder...</label>
+        <context>
+          <expression><![CDATA[
+import ik_controls
+return ik_controls.ctx_folder(kwargs)]]></expression>
+        </context>
+        <scriptCode><![CDATA[
+import ik_controls
+ik_controls.menu_rename_folder(kwargs)]]></scriptCode>
+      </scriptItem>
+
+      <separatorItem/>
+
+      <scriptItem id="ik_controls_goto_source">
+        <label>Go to Source Node</label>
+        <context>
+          <expression><![CDATA[
+import ik_controls
+return ik_controls.ctx_goto_source(kwargs)]]></expression>
+        </context>
+        <scriptCode><![CDATA[
+import ik_controls
+ik_controls.menu_goto_source(kwargs)]]></scriptCode>
+      </scriptItem>
+      <scriptItem id="ik_controls_goto_control">
+        <label>Go to Control</label>
+        <context>
+          <expression><![CDATA[
+import ik_controls
+return ik_controls.ctx_goto_control(kwargs)]]></expression>
+        </context>
+        <scriptCode><![CDATA[
+import ik_controls
+ik_controls.menu_goto_control(kwargs)]]></scriptCode>
+      </scriptItem>
+
+      <separatorItem/>
+
+      <scriptItem id="ik_controls_cleanup">
+        <label>Clean Unused...</label>
+        <context>
+          <expression><![CDATA[
+import ik_controls
+return ik_controls.ctx_has_controls(kwargs)]]></expression>
+        </context>
+        <scriptCode><![CDATA[
+import ik_controls
+ik_controls.menu_cleanup(kwargs)]]></scriptCode>
+      </scriptItem>
+      <scriptItem id="ik_controls_remove_all">
+        <label>Remove All from Controls...</label>
+        <context>
+          <expression><![CDATA[
+import ik_controls
+return ik_controls.ctx_has_controls(kwargs)]]></expression>
+        </context>
+        <scriptCode><![CDATA[
+import ik_controls
+ik_controls.menu_remove_all(kwargs)]]></scriptCode>
+      </scriptItem>
+      <scriptItem id="ik_controls_group_on">
+        <label>Group Controls by Node</label>
+        <context>
+          <expression><![CDATA[
+import ik_controls
+return ik_controls.ctx_group_on(kwargs)]]></expression>
+        </context>
+        <scriptCode><![CDATA[
+import ik_controls
+ik_controls.menu_group(kwargs, on=True)]]></scriptCode>
+      </scriptItem>
+      <scriptItem id="ik_controls_group_off">
+        <label>Ungroup Controls</label>
+        <context>
+          <expression><![CDATA[
+import ik_controls
+return ik_controls.ctx_group_off(kwargs)]]></expression>
+        </context>
+        <scriptCode><![CDATA[
+import ik_controls
+ik_controls.menu_group(kwargs, on=False)]]></scriptCode>
+      </scriptItem>
+      <separatorItem/>
+      <scriptItem id="ik_controls_open_panel">
+        <label>Open Panel</label>
+        <scriptCode><![CDATA[
+import ik_controls_panel
+ik_controls_panel.open_window()]]></scriptCode>
+      </scriptItem>
+    </subMenu>
+  </menu>
+</menuDocument>

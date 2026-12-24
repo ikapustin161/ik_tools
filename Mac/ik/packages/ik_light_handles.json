@@ -1,0 +1,6 @@
+{
+    "enable": true,
+    "env": [
+        {"HOUDINI_PATH": "$HOUDINI_PACKAGE_PATH/../ik_light_handles"}
+    ]
+}

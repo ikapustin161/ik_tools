@@ -1,0 +1,13 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64">
+  <!-- asset chips being gathered: texture (blue) and geometry (green) -->
+  <rect x="8" y="5" width="11" height="11" rx="2.5" fill="#6FA8F5"/>
+  <rect x="45" y="5" width="11" height="11" rx="2.5" fill="#7FCB8F"/>
+  <!-- folder back -->
+  <path d="M6 52 V20 a4 4 0 0 1 4-4 h12 l5 6 h27 a4 4 0 0 1 4 4 v26 a4 4 0 0 1-4 4 H10 a4 4 0 0 1-4-4 z"
+        fill="#D9952F"/>
+  <!-- arrow dropping into the folder -->
+  <rect x="29" y="4" width="6" height="23" rx="3" fill="#2BC1AE"/>
+  <path d="M22 25 h20 L32 38 z" fill="#2BC1AE"/>
+  <!-- folder front panel (arrow tip disappears behind it) -->
+  <path d="M6 36 h52 v16 a4 4 0 0 1-4 4 H10 a4 4 0 0 1-4-4 z" fill="#F2BC4E"/>
+</svg>

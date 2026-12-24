@@ -1,0 +1,15 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<shelfDocument>
+  <!-- ik_localizer: check and collect the files and node paths of the scene. -->
+
+  <tool name="ik_localizer" label="IK Localizer" icon="$IK_LOCALIZER/icons/ik_localizer.svg">
+    <helpText><![CDATA[IK Localizer: every file the scene uses (Assets) and every node path in parameters,
+expressions and VEX (Refs), with a status each.
+Locate All copies outside files into $HIP/geo, tex, hda... and relinks them.
+Make Relative rewrites absolute node paths as relative ones.]]></helpText>
+    <script scriptType="python"><![CDATA[
+import ik_localizer
+ik_localizer.show()
+]]></script>
+  </tool>
+</shelfDocument>

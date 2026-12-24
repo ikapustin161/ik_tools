@@ -1,0 +1,86 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!-- IK Signal: RMB on a parameter -> IK Signal -->
+<menuDocument>
+  <menu>
+    <subMenu id="ik_signal_menu">
+      <label>IK Signal</label>
+      <insertAfter>ik_controls_menu</insertAfter>
+
+      <scriptItem id="ik_signal_add">
+        <label>Add Signal</label>
+        <context>
+          <expression><![CDATA[
+import ik_signal
+return ik_signal.ctx_add(kwargs)]]></expression>
+        </context>
+        <scriptCode><![CDATA[
+import ik_signal
+ik_signal.menu_add(kwargs)]]></scriptCode>
+      </scriptItem>
+      <scriptItem id="ik_signal_edit">
+        <label>Edit Signal</label>
+        <context>
+          <expression><![CDATA[
+import ik_signal
+return ik_signal.ctx_has(kwargs)]]></expression>
+        </context>
+        <scriptCode><![CDATA[
+import ik_signal
+ik_signal.menu_edit(kwargs)]]></scriptCode>
+      </scriptItem>
+      <scriptItem id="ik_signal_bake">
+        <label>Convert to Keyframes</label>
+        <context>
+          <expression><![CDATA[
+import ik_signal
+return ik_signal.ctx_active(kwargs)]]></expression>
+        </context>
+        <scriptCode><![CDATA[
+import ik_signal
+ik_signal.menu_bake(kwargs)]]></scriptCode>
+      </scriptItem>
+      <scriptItem id="ik_signal_unbake">
+        <label>Restore Signal</label>
+        <context>
+          <expression><![CDATA[
+import ik_signal
+return ik_signal.ctx_baked(kwargs)]]></expression>
+        </context>
+        <scriptCode><![CDATA[
+import ik_signal
+ik_signal.menu_unbake(kwargs)]]></scriptCode>
+      </scriptItem>
+      <scriptItem id="ik_signal_remove">
+        <label>Remove Signal</label>
+        <context>
+          <expression><![CDATA[
+import ik_signal
+return ik_signal.ctx_has(kwargs)]]></expression>
+        </context>
+        <scriptCode><![CDATA[
+import ik_signal
+ik_signal.menu_remove(kwargs)]]></scriptCode>
+      </scriptItem>
+
+      <separatorItem/>
+
+      <scriptItem id="ik_signal_goto">
+        <label>Go to Signal Node</label>
+        <context>
+          <expression><![CDATA[
+import ik_signal
+return ik_signal.ctx_has(kwargs)]]></expression>
+        </context>
+        <scriptCode><![CDATA[
+import ik_signal
+ik_signal.menu_goto_node(kwargs)]]></scriptCode>
+      </scriptItem>
+      <scriptItem id="ik_signal_window">
+        <label>Open IK Signal</label>
+        <scriptCode><![CDATA[
+import ik_signal
+ik_signal.open_window()]]></scriptCode>
+      </scriptItem>
+    </subMenu>
+  </menu>
+</menuDocument>

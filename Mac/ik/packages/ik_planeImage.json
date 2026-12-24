@@ -1,0 +1,6 @@
+{
+    "env": [
+        {"IK_PLANEIMAGE": "$HOUDINI_PACKAGE_PATH/../ik_planeImage"}
+    ],
+    "hpath": "$IK_PLANEIMAGE"
+}

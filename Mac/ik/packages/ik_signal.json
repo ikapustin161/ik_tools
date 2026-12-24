@@ -1,0 +1,6 @@
+{
+    "env": [
+        {"IK_SIGNAL": "$HOUDINI_PACKAGE_PATH/../ik_signal"}
+    ],
+    "hpath": "$IK_SIGNAL"
+}

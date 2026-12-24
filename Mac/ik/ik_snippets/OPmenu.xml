@@ -1,0 +1,39 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!-- ik_snippets: right-click on a wrangle made from the Snippets Library -> Snippets Library.
+     Houdini reads this file at startup. -->
+<menuDocument>
+  <menu>
+    <!-- After the IK tools, before Houdini's Flags: the same separator id as in ik_materials and
+         ik_controls, one line for all of them. -->
+    <separatorItem id="ik_tools_opmenu_separator">
+      <insertBefore>opmenu.flags_menu</insertBefore>
+    </separatorItem>
+
+    <subMenu id="ik_snippets_opmenu">
+      <label>Snippets Library</label>
+      <insertBefore/>
+      <context>
+        <expression><![CDATA[
+try:
+    from ik_snippets import nodemenu
+    return nodemenu.show(kwargs)
+except Exception:
+    return False]]></expression>
+      </context>
+
+      <scriptItem id="ik_snippets_update_entry">
+        <label>Update Library Entry from Node</label>
+        <scriptCode><![CDATA[
+from ik_snippets import nodemenu
+nodemenu.update_entry(kwargs)]]></scriptCode>
+      </scriptItem>
+
+      <scriptItem id="ik_snippets_revert">
+        <label>Revert to Library Version</label>
+        <scriptCode><![CDATA[
+from ik_snippets import nodemenu
+nodemenu.revert(kwargs)]]></scriptCode>
+      </scriptItem>
+    </subMenu>
+  </menu>
+</menuDocument>

@@ -1,0 +1,28 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<pythonPanelDocument>
+  <!-- ik_controls: the Controls node's parameters in Houdini's own editor, to tweak them from any
+       network. A pane tab, or a floating window from RMB > IK Controls > Open Panel. -->
+  <interface name="ik_controls" label="IK Controls" icon="OBJ_null" showNetworkNavigationBar="false" help_url="">
+    <script><![CDATA[
+import ik_controls_panel as _ikc_panel
+
+_widget = None
+
+
+def onCreateInterface():
+    global _widget
+    _widget = _ikc_panel.ControlsPanel()
+    return _widget
+
+
+def onDestroyInterface():
+    global _widget
+    if _widget is not None:
+        _widget.shutdown()
+    _widget = None
+]]></script>
+    <includeInPaneTabMenu menu_position="0" create_separator="false"/>
+    <includeInToolbarMenu menu_position="0" create_separator="false"/>
+    <help><![CDATA[]]></help>
+  </interface>
+</pythonPanelDocument>

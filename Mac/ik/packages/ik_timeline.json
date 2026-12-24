@@ -1,0 +1,6 @@
+{
+    "env": [
+        {"IK_TIMELINE": "$HOUDINI_PACKAGE_PATH/../ik_timeline"}
+    ],
+    "hpath": "$IK_TIMELINE"
+}

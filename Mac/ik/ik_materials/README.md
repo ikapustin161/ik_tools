@@ -1,0 +1,73 @@
+# IK Materials
+
+[Русский](#русский) · 0.8.2 · Houdini 21 · macOS
+
+Browse and assign Redshift materials without leaving your current network.
+
+<img src="preview.png" width="410" alt="IK Materials">
+
+See Redshift Material Builders from `/mat` in a compact list. Organize finishes by group and color, then open a shader in a separate editor.
+
+### Features
+
+Create OpenPBR or Incandescent builders, save a builder as a template, or apply one to a selection. The scene stores groups and order on its nodes. Requires Redshift for your Houdini build.
+
+### Quick start
+
+1. Open **IK Materials** as a pane tab. Right-click the list and choose **New Material → OpenPBR**. Rename the material with F2.
+2. Select geometry, choose the material and use **Apply to Selection**. Double-click to edit the shader while keeping the main Network Editor in place.
+
+### Controls and shortcuts
+
+Windows bindings are for testing and remain unverified. LMB, MMB and RMB mean left, middle and right mouse buttons.
+
+| macOS | Windows | Action |
+|---|---|---|
+| `F2 / Return` | `F2 / Enter` | Rename |
+| `Cmd+G / Cmd+D` | `Ctrl+G / Ctrl+D` | Group / duplicate |
+| `Cmd+C / Cmd+V` | `Ctrl+C / Ctrl+V` | Copy / paste |
+| `Shift+2× LMB` | `Shift+2× LMB` | Open in another window |
+| `Option+drag` | `Alt+drag` | Drop on empty space to duplicate, on a material to replace it |
+| `Cmd+Z / Cmd+Shift+Z` | `Ctrl+Z / Ctrl+Shift+Z` | Undo / redo |
+
+### Installation and compatibility
+
+macOS · Houdini 21.0 · Python 3.11. Requires Redshift. Install `ik_materials` using the [setup guide](../../README.md). [License](../../LICENSE).
+
+---
+
+## Русский
+
+**IK Materials** · 0.8.2 · Houdini 21 · macOS
+
+Список и назначение материалов Redshift без перехода в другую сеть.
+
+<img src="preview.png" width="410" alt="IK Materials">
+
+Панель показывает Redshift Material Builder из `/mat`. Разложите материалы по группам, отметьте цветом и откройте нужный шейдер в отдельном редакторе.
+
+### Возможности
+
+Создавайте материалы OpenPBR и Incandescent, сохраняйте их как шаблоны и назначайте на выделение. Группы и порядок хранятся на нодах сцены. Нужен Redshift для вашей сборки Houdini.
+
+### Как пользоваться
+
+1. Откройте вкладку **IK Materials**. Нажмите правой кнопкой в списке, выберите **New Material → OpenPBR** и переименуйте материал через F2.
+2. Выделите геометрию, выберите материал и нажмите **Apply to Selection**. Двойной щелчок откроет шейдер, сохранив текущую сеть в основном редакторе.
+
+### Управление и горячие клавиши
+
+Windows указан для предстоящей проверки. LMB, MMB и RMB означают левую, среднюю и правую кнопки мыши.
+
+| macOS | Windows | Действие |
+|---|---|---|
+| `F2 / Return` | `F2 / Enter` | Переименовать |
+| `Cmd+G / Cmd+D` | `Ctrl+G / Ctrl+D` | Сгруппировать / дублировать |
+| `Cmd+C / Cmd+V` | `Ctrl+C / Ctrl+V` | Скопировать / вставить |
+| `Shift+2× LMB` | `Shift+2× LMB` | Открыть в новом окне |
+| `Option+drag` | `Alt+drag` | На пустом месте создать копию, на материале заменить его |
+| `Cmd+Z / Cmd+Shift+Z` | `Ctrl+Z / Ctrl+Shift+Z` | Отменить / повторить |
+
+### Установка и совместимость
+
+macOS · Houdini 21.0 · Python 3.11. Нужен Redshift. Подключите `ik_materials` по [инструкции](../../README.md#русский). [Лицензия](../../LICENSE).

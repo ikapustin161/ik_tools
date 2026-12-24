@@ -1,0 +1,82 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!-- IK Controls: RMB on a node -> IK Controls, at the top of the menu -->
+<menuDocument>
+  <menu>
+    <!-- After the IK tools, before Houdini's Flags. The same id in ik_materials' OPmenu.xml: one line
+         for both. -->
+    <separatorItem id="ik_tools_opmenu_separator">
+      <insertBefore>opmenu.flags_menu</insertBefore>
+    </separatorItem>
+
+    <subMenu id="ik_controls_opmenu">
+      <label>IK Controls</label>
+      <insertBefore/>
+
+      <scriptItem id="ik_controls_add_animated">
+        <label>Add Animated Parameters...</label>
+        <context>
+          <expression><![CDATA[
+import ik_controls
+return ik_controls.ctx_node_batch(kwargs)]]></expression>
+        </context>
+        <scriptCode><![CDATA[
+import ik_controls
+ik_controls.menu_batch(kwargs, "animated")]]></scriptCode>
+      </scriptItem>
+      <scriptItem id="ik_controls_add_changed">
+        <label>Add Changed Parameters...</label>
+        <context>
+          <expression><![CDATA[
+import ik_controls
+return ik_controls.ctx_node_batch(kwargs)]]></expression>
+        </context>
+        <scriptCode><![CDATA[
+import ik_controls
+ik_controls.menu_batch(kwargs, "changed")]]></scriptCode>
+      </scriptItem>
+
+      <separatorItem/>
+
+      <scriptItem id="ik_controls_op_cleanup">
+        <label>Clean Unused...</label>
+        <context>
+          <expression><![CDATA[
+import ik_controls
+return ik_controls.ctx_node_controls(kwargs)]]></expression>
+        </context>
+        <scriptCode><![CDATA[
+import ik_controls
+ik_controls.menu_cleanup(kwargs)]]></scriptCode>
+      </scriptItem>
+      <scriptItem id="ik_controls_op_sync">
+        <label>Refresh Names</label>
+        <context>
+          <expression><![CDATA[
+import ik_controls
+return ik_controls.ctx_node_controls(kwargs)]]></expression>
+        </context>
+        <scriptCode><![CDATA[
+import ik_controls
+ik_controls.menu_sync_names(kwargs)]]></scriptCode>
+      </scriptItem>
+      <scriptItem id="ik_controls_op_remove_all">
+        <label>Remove All from Controls...</label>
+        <context>
+          <expression><![CDATA[
+import ik_controls
+return ik_controls.ctx_node_remove(kwargs)]]></expression>
+        </context>
+        <scriptCode><![CDATA[
+import ik_controls
+ik_controls.menu_remove_all(kwargs)]]></scriptCode>
+      </scriptItem>
+      <separatorItem/>
+      <scriptItem id="ik_controls_op_open_panel">
+        <label>Open Panel</label>
+        <scriptCode><![CDATA[
+import ik_controls_panel
+ik_controls_panel.open_window()]]></scriptCode>
+      </scriptItem>
+    </subMenu>
+  </menu>
+</menuDocument>

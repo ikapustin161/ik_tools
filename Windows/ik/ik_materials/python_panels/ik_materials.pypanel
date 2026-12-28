@@ -1,0 +1,27 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<pythonPanelDocument>
+  <!-- ik_materials: Cinema 4D-style material list for Redshift materials in /mat -->
+  <interface name="ik_materials" label="IK Materials" icon="SHOP_vopmaterial" showNetworkNavigationBar="false" help_url="">
+    <script><![CDATA[
+import ik_materials.panel as _ikm_panel
+
+_widget = None
+
+
+def onCreateInterface():
+    global _widget
+    _widget = _ikm_panel.MaterialsPanel()
+    return _widget
+
+
+def onDestroyInterface():
+    global _widget
+    if _widget is not None:
+        _widget.shutdown()
+    _widget = None
+]]></script>
+    <includeInPaneTabMenu menu_position="0" create_separator="false"/>
+    <includeInToolbarMenu menu_position="0" create_separator="false"/>
+    <help><![CDATA[]]></help>
+  </interface>
+</pythonPanelDocument>

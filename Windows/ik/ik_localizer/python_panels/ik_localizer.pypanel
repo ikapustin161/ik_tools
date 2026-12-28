@@ -1,0 +1,27 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<pythonPanelDocument>
+  <!-- ik_localizer: the same panel as the shelf window, dockable as a pane tab -->
+  <interface name="ik_localizer" label="IK Localizer" icon="$IK_LOCALIZER/icons/ik_localizer.svg" showNetworkNavigationBar="false" help_url="">
+    <script><![CDATA[
+import ik_localizer.ui as _ikl_ui
+
+_widget = None
+
+
+def onCreateInterface():
+    global _widget
+    _widget = _ikl_ui.LocalizerPanel()
+    return _widget
+
+
+def onDestroyInterface():
+    global _widget
+    if _widget is not None:
+        _widget.shutdown()
+    _widget = None
+]]></script>
+    <includeInPaneTabMenu menu_position="0" create_separator="false"/>
+    <includeInToolbarMenu menu_position="0" create_separator="false"/>
+    <help><![CDATA[]]></help>
+  </interface>
+</pythonPanelDocument>

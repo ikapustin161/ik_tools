@@ -1,0 +1,6 @@
+{
+    "env": [
+        {"IK_MATERIALS": "$HOUDINI_PACKAGE_PATH/../ik_materials"}
+    ],
+    "hpath": "$IK_MATERIALS"
+}

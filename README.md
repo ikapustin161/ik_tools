@@ -1,12 +1,12 @@
 # IK Tools for Houdini
 
-Tested in Houdini FX 21.0.792 · macOS · Python 3.11.7 · PySide6 · [Русский](#русский)
+Houdini 21.0.792 · macOS / Windows · Python 3.11.7 · PySide6 · [Русский](#русский)
 
 Eight independent tools for animation, lighting, materials and scene preparation. Install just the ones you need. Every plugin includes editable source.
 
-[Install or remove tools](Mac/README.md) · [License](LICENSE)
+Install or remove tools · [macOS](Mac/README.md) · [Windows](Windows/README.md) · [License](LICENSE)
 
-Choose **IK-Tools-Mac.zip** under Releases. Windows validation is pending.
+Choose **IK-Tools-Mac.zip** or **IK-Tools-Windows.zip** under Releases. Install one pack per machine. Windows checks use Houdini 21.0.792 with hython and offscreen Qt. Live viewport interaction still needs manual verification. The illustrations below show macOS.
 
 ### [IK Timeline](Mac/ik/ik_timeline/README.md)
 
@@ -52,7 +52,7 @@ Browse and assign Redshift materials without leaving your current network.
 
 Drop an image into a network to build a textured plane.
 
-**Network Editor.** Drag an image from Finder onto empty space in an OBJ or SOP network. The drop creates the plane. There is no separate panel.
+**Network Editor.** Drag an image from Finder or File Explorer onto empty space in an OBJ or SOP network. The drop creates the plane. There is no separate panel.
 
 <a href="Mac/ik/ik_planeImage/README.md"><img src="Mac/ik/ik_planeImage/preview.png" width="330" alt="IK Plane Image"></a>
 
@@ -78,13 +78,13 @@ Build a personal library of VEX snippets, node presets and notes.
 
 ## Русский
 
-Проверено в Houdini FX 21.0.792 · macOS · Python 3.11.7 · PySide6
+Houdini 21.0.792 · macOS / Windows · Python 3.11.7 · PySide6
 
 Выберите нужные инструменты для анимации, света, материалов и работы с файлами. Каждый плагин можно поставить отдельно. В комплекте полный редактируемый код.
 
-[Установка и удаление](Mac/README.md#русский) · [Лицензия](LICENSE)
+Установка и удаление · [macOS](Mac/README.md#русский) · [Windows](Windows/README.md#русский) · [Лицензия](LICENSE)
 
-В разделе Releases выберите **IK-Tools-Mac.zip**. Проверка на Windows ещё предстоит.
+В разделе Releases выберите **IK-Tools-Mac.zip** или **IK-Tools-Windows.zip** для своей системы. На Windows тесты выполнены в Houdini 21.0.792 через hython и Qt вне экрана. Работу в интерактивном вьюпорте ещё предстоит проверить вручную. Иллюстрации ниже сделаны на macOS.
 
 ### [IK Timeline](Mac/ik/ik_timeline/README.md#русский)
 
@@ -130,7 +130,7 @@ Build a personal library of VEX snippets, node presets and notes.
 
 Создаёт плоскость с текстурой при перетаскивании изображения в сеть.
 
-**Network Editor.** Перетащите изображение из Finder на свободное место в сети OBJ или SOP. Плоскость создаётся при отпускании файла. Отдельной панели нет.
+**Network Editor.** Перетащите изображение из Finder или Проводника на свободное место в сети OBJ или SOP. Плоскость создаётся при отпускании файла. Отдельной панели нет.
 
 <a href="Mac/ik/ik_planeImage/README.md#русский"><img src="Mac/ik/ik_planeImage/preview.png" width="330" alt="IK Plane Image"></a>
 

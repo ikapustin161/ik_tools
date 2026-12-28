@@ -1,0 +1,70 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!-- ik_materials: right-click on a SOP node -> IK Materials, at the top of the menu. Houdini reads
+     this file at startup. -->
+<menuDocument>
+  <menu>
+    <!-- After the IK tools, before Houdini's Flags. The same id in ik_controls' OPmenu.xml: one line
+         for both. -->
+    <separatorItem id="ik_tools_opmenu_separator">
+      <insertBefore>opmenu.flags_menu</insertBefore>
+    </separatorItem>
+
+    <subMenu id="ik_materials_opmenu">
+      <label>IK Materials</label>
+      <insertBefore/>
+      <context>
+        <expression><![CDATA[
+try:
+    from ik_materials import sopmenu
+    return sopmenu.show_from_groups(kwargs)
+except Exception:
+    return False]]></expression>
+      </context>
+
+      <scriptItem id="ik_materials_show_in_panel">
+        <label>Show in Panel</label>
+        <context>
+          <expression><![CDATA[
+try:
+    from ik_materials import sopmenu
+    return sopmenu.show_in_panel_item(kwargs)
+except Exception:
+    return False]]></expression>
+        </context>
+        <scriptCode><![CDATA[
+from ik_materials import sopmenu
+sopmenu.show_in_panel(kwargs)]]></scriptCode>
+      </scriptItem>
+
+      <scriptItem id="ik_materials_from_groups">
+        <label>Materials from Groups...</label>
+        <context>
+          <expression><![CDATA[
+try:
+    from ik_materials import sopmenu
+    return sopmenu.show_from_groups(kwargs)
+except Exception:
+    return False]]></expression>
+        </context>
+        <scriptCode><![CDATA[
+from ik_materials import sopmenu
+sopmenu.materials_from_groups(kwargs)]]></scriptCode>
+      </scriptItem>
+
+      <scriptItem id="ik_materials_separate">
+        <label>Separate Material SOPs</label>
+        <context>
+          <expression><![CDATA[
+try:
+    from ik_materials import sopmenu
+    return sopmenu.show_separate(kwargs)
+except Exception:
+    return False]]></expression>
+        </context>
+        <scriptCode><![CDATA[
+from ik_materials import sopmenu
+sopmenu.separate(kwargs)]]></scriptCode>
+      </scriptItem>
+    </subMenu>
+  </menu>
+</menuDocument>

@@ -1,0 +1,16 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<pythonPanelDocument>
+  <!-- ik_snippets: library of wrangles, node-tree presets and notes. The interface name stays
+       "snippets_library": saved desktops open the panel by it. -->
+  <interface name="snippets_library" label="Snippets Library" icon="SnippetsLibrary.svg" showNetworkNavigationBar="false" help_url="">
+    <script><![CDATA[
+def createInterface():
+    import importlib
+    import ik_snippets.panel as snippets_panel
+
+    importlib.reload(snippets_panel)
+    return snippets_panel.createInterface()
+]]></script>
+    <includeInToolbarMenu menu_position="0" create_separator="false"/>
+  </interface>
+</pythonPanelDocument>

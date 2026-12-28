@@ -1,0 +1,28 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<pythonPanelDocument>
+  <!-- ik_signal: list of the scene's signals and a graph; Add/Edit Signal opens it in a floating
+       window next to a pinned parameter editor -->
+  <interface name="ik_signal" label="IK Signal" icon="CHOP_wave" showNetworkNavigationBar="false" help_url="">
+    <script><![CDATA[
+import ik_signal.ui as _iks_ui
+
+_widget = None
+
+
+def onCreateInterface():
+    global _widget
+    _widget = _iks_ui.SignalPanel()
+    return _widget
+
+
+def onDestroyInterface():
+    global _widget
+    if _widget is not None:
+        _widget.shutdown()
+    _widget = None
+]]></script>
+    <includeInPaneTabMenu menu_position="0" create_separator="false"/>
+    <includeInToolbarMenu menu_position="0" create_separator="false"/>
+    <help><![CDATA[]]></help>
+  </interface>
+</pythonPanelDocument>

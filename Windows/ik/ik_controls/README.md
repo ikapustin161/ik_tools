@@ -37,6 +37,8 @@ Click **Arrange** at the right of the drop strip (shown as **…** below). Drag 
 
 You can also add several parameters or a whole tab. Use **Go to Source Node** to find the original. Before deleting the Controls node, use **IK Controls → Remove from Controls** on linked parameters to return their values and animation to the original nodes.
 
+After moving a keyed parameter, scrub a few frames and check its dependent channels. Use **Make Separate Control** when a duplicated object needs its own control.
+
 ### Controls and shortcuts
 
 Use the Windows column. Some shortcuts depend on pane focus and your key map. LMB, MMB and RMB mean left, middle and right mouse buttons.
@@ -91,6 +93,8 @@ Houdini хранит контролы на ноде `/obj/Controls`. В этом
 <img src="arrange.png" width="510" alt="В режиме Arrange параметры сгруппированы по нодам Ring, Camera и Key_Light">
 
 Можно добавлять сразу несколько параметров или целую вкладку. Команда **Go to Source Node** открывает исходную ноду. Перед удалением ноды Controls верните значения и анимацию исходным нодам через **IK Controls → Remove from Controls** на связанных параметрах.
+
+После переноса параметра с ключами прокрутите несколько кадров и проверьте зависимые каналы. Если копии объекта нужен отдельный контрол, разделите связь через **Make Separate Control**.
 
 ### Управление и горячие клавиши
 

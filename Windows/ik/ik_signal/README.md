@@ -1,6 +1,6 @@
 # IK Signal
 
-[Русский](#русский) · 0.1.6 · Automated checks · Houdini 21.0.792 · Windows · Python 3.11.7 · PySide6 6.5.3
+[Русский](#русский) · 0.1.7 · Automated checks · Houdini 21.0.792 · Windows · Python 3.11.7 · PySide6 6.5.3
 
 Animate a parameter with a base curve and stacked modifiers.
 
@@ -16,12 +16,16 @@ If the tab is missing from the list, open **Python Panel** from the same menu an
 
 ### Features
 
+Restoring a baked signal follows its original target across parent renames even if another node takes the old path.
+
 Layer Noise, Sin, Bounce or other modifiers. Convert the result to keyframes for manual edits, or restore the procedural signal. Houdini evaluates the underlying CHOP network independently of the panel.
 
 ### Quick start
 
 1. Right-click **Scale → IK Signal → Add Signal**. Use the label to target the whole tuple or a single field for one component.
 2. Raise **Max** or add **Noise** and increase **Variation**. New signals start with equal Min and Max and zero variation. Drag across the graph to check the motion.
+
+Unlock all affected axes before **Convert to Keyframes** or **Restore Signal**. If one axis is locked, the operation stops before changing the others. Save the scene after renaming a parent so the target path is current.
 
 ### Controls and shortcuts
 
@@ -42,7 +46,7 @@ Install `ik_signal` using the [setup guide](../../README.md). [License](../../LI
 
 ## Русский
 
-**IK Signal** · 0.1.6 · Автотесты · Houdini 21.0.792 · Windows · Python 3.11.7 · PySide6 6.5.3
+**IK Signal** · 0.1.7 · Автотесты · Houdini 21.0.792 · Windows · Python 3.11.7 · PySide6 6.5.3
 
 Анимирует параметр с помощью базовой кривой и набора модификаторов.
 
@@ -58,12 +62,16 @@ Install `ik_signal` using the [setup guide](../../README.md). [License](../../LI
 
 ### Возможности
 
+После переименования родителя восстановление запечённого сигнала находит исходный объект, даже если его старый путь заняла другая нода.
+
 Сочетайте Noise, Sin, Bounce и другие модификаторы. Преобразуйте результат в ключи для ручной правки или восстановите сигнал. Houdini вычисляет сеть CHOP независимо от панели.
 
 ### Как пользоваться
 
 1. Нажмите правой кнопкой на **Scale → IK Signal → Add Signal**. Щелчок по подписи выберет все компоненты, по отдельному полю — одну.
 2. Увеличьте **Max** или добавьте **Noise** и поднимите **Variation**. При создании Min и Max равны, а вариация нулевая. Проведите курсором по графику с зажатой кнопкой, чтобы увидеть движение.
+
+Перед **Convert to Keyframes** и **Restore Signal** разблокируйте все затронутые оси. Если одна ось заблокирована, остальные сохранят свои связи или ключи. После переименования родительской ноды сохраните сцену для обновления пути к цели.
 
 ### Управление и горячие клавиши
 

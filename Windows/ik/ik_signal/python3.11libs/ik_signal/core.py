@@ -14,7 +14,7 @@ import hou
 
 from . import vex
 
-__version__ = "0.1.6"
+__version__ = "0.1.7"
 
 NET_NAME = "ik_signal"
 NET_MARK = "ik_signal_net"        # user data on the CHOP network
@@ -282,20 +282,24 @@ def _target_node(sig):
     """The target node; a stale path (the node or a parent renamed) is found again by session id
     and updated."""
     info = target_info(sig)
-    node = hou.node(info.get("node", ""))
     try:
         sid = sig.sessionId()
     except hou.ObjectWasDeleted:
         return None
-    if node is None:
-        tsid = _TARGET_SID.get(sid)
-        node = hou.nodeBySessionId(tsid) if tsid is not None else None
+    # Another node may already occupy the old path after a parent rename.
+    # Within this session a known target ID takes precedence, even if deleted.
+    tsid = _TARGET_SID.get(sid)
+    path = info.get("node", "")
+    if tsid is None:
+        node = hou.node(path)
         if node is not None:
+            _TARGET_SID[sid] = node.sessionId()
+    else:
+        node = hou.nodeBySessionId(tsid)
+        if node is not None and node.path() != path:
             info["node"] = node.path()
             with hou.undos.disabler():
                 sig.setUserData(UD_TARGET, json.dumps(info))
-    if node is not None:
-        _TARGET_SID[sid] = node.sessionId()
     return node
 
 
@@ -359,6 +363,7 @@ def repair_targets(sig):
     if names and all(n in found for n in names):
         info = target_info(sig)
         info["node"] = found[names[0]].node().path()
+        _TARGET_SID[sig.sessionId()] = found[names[0]].node().sessionId()
         with hou.undos.disabler():
             sig.setUserData(UD_TARGET, json.dumps(info))
         watch(sig)
@@ -533,6 +538,11 @@ def unwatch_all():
 
 
 def _on_hip_event(event_type):
+    if event_type in (hou.hipFileEventType.BeforeLoad, hou.hipFileEventType.BeforeClear):
+        _TARGET_SID.clear()
+    if event_type == hou.hipFileEventType.BeforeSave:
+        for signal in signals():
+            _target_node(signal)
     if event_type in (hou.hipFileEventType.AfterLoad, hou.hipFileEventType.AfterMerge):
         try:
             for s in signals():
@@ -726,7 +736,7 @@ def _baked_signal_of(parm):
         if state(s) != "baked":
             continue
         info = target_info(s)
-        if info.get("node") == parm.node().path() and parm.name() in info.get("parms", []):
+        if parm.name() in info.get("parms", []) and _target_node(s) == parm.node():
             return s
     return None
 
@@ -1153,6 +1163,16 @@ def on_net_deleted(net):
 #  Bake
 # --------------------------------------------------------------------------- #
 
+def _check_bake_targets(sig, parms):
+    # Validate the whole tuple before disconnecting any of its axes.
+    if not parms or any(p is None for p in parms):
+        raise SignalError("the target parameter is gone")
+    flag = sig.parm("isbaked")
+    for p in list(parms) + ([flag] if flag is not None else []):
+        if p.isLocked():
+            raise SignalError(p.path() + " is locked")
+
+
 def bake(sig, start=None, end=None):
     """Convert to keyframes: one key per frame on the target, the signal stays (Restore Signal
     links it again). One undo step."""
@@ -1165,6 +1185,7 @@ def bake(sig, start=None, end=None):
     if end < start:
         start, end = end, start
     parms = target_parms(sig)
+    _check_bake_targets(sig, parms)
     kind = target_info(sig).get("kind", 0)
     frames = range(start, end + 1)
     values = [[p.evalAtFrame(f) for f in frames] for p in parms]
@@ -1188,8 +1209,7 @@ def unbake(sig):
     if state(sig) != "baked":
         raise SignalError("the signal is not baked")
     parms = target_parms(sig)
-    if any(p is None for p in parms):
-        raise SignalError("the target parameter is gone")
+    _check_bake_targets(sig, parms)
     with _Op("Restore Signal"):
         for p in parms:
             p.deleteAllKeyframes()

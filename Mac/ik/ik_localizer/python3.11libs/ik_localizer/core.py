@@ -6,7 +6,8 @@ strings and paths and turns the answers into parameter edits.
 """
 import fnmatch
 import glob
-import hashlib
+import stat
+import tempfile
 import json
 import os
 import re
@@ -239,13 +240,19 @@ def diff_split(a, b):
     j = 0
     while j < n - i and a[-1 - j] == b[-1 - j]:
         j += 1
-    while i > 0 and (a[i - 1].isdigit() or a[i - 1] == "-"):
+    # Do not consume a version number across a "-" separator.
+    while i > 0 and a[i - 1].isdigit() and a[i:i+1] != "-" and b[i:i+1] != "-":
         i -= 1
     while j > 0 and a[len(a) - j].isdigit():
         j -= 1
     num = re.compile(_FLOAT)
     if not (num.fullmatch(a[i:len(a) - j]) and num.fullmatch(b[i:len(b) - j])):
         return None
+    # At f and f+1 negative frame magnitudes decrease. Otherwise a shared
+    # dash belongs to the prefix. Across zero the sign already differs.
+    if (i and a[i-1] == "-" and a[i] != "-" and b[i] != "-"
+            and float(a[i:len(a)-j]) > float(b[i:len(b)-j])):
+        i -= 1
     return a[:i], a[len(a) - j:]
 
 
@@ -277,7 +284,7 @@ def template_from_evals(a, b):
     pre, suf = split
     mid = a[len(pre):len(a) - len(suf)]
     digits = mid.lstrip("-")
-    pad = len(digits) if digits.startswith("0") and len(digits) > 1 else 0
+    pad = len(mid) if digits.isdigit() and digits.startswith("0") and len(digits) > 1 else 0
     return pre + ("$F{}".format(pad) if pad else "$F") + suf
 
 
@@ -322,7 +329,9 @@ def match_files(regex, pattern):
         return [unescaped] if os.path.exists(unescaped) else []
     rx = re.compile(regex, RX_FLAGS)
     folder, name = os.path.split(pattern)
-    if not glob.has_magic(folder):
+    # restore_glob escapes literal brackets, question marks and stars.
+    # Only actual wildcards in the directory need a multi-folder search.
+    if not glob.has_magic(re.sub(r"\[(.)\]", "", folder)):
         folder = re.sub(r"\[(.)\]", r"\1", folder)
         out = [os.path.join(folder, f) for f in _listing(folder)]
         return sorted(p for p in out if rx.fullmatch(nfc(p)))
@@ -401,58 +410,26 @@ def safe_name(name):
 _CHUNK = 4 * 1024 * 1024
 
 
-def _digest(path, size):
-    h = hashlib.sha1()
-    with open(path, "rb") as fh:
-        if size <= 4 * _CHUNK:
-            while True:
-                block = fh.read(_CHUNK)
-                if not block:
-                    break
-                h.update(block)
-        else:
-            for offset in (0, size // 2, max(size - _CHUNK, 0)):
-                fh.seek(offset)
-                h.update(fh.read(_CHUNK))
-    return h.hexdigest()
-
-
-_SLICE = 256 * 1024
-
-
-def _same_slices(a, b, size):
-    """Compare three 256 KB slices (start, middle, end); the whole file when small."""
-    with open(a, "rb") as fa, open(b, "rb") as fb:
-        if size <= 3 * _SLICE:
-            return fa.read() == fb.read()
-        for offset in (0, size // 2, size - _SLICE):
-            fa.seek(offset)
-            fb.seek(offset)
-            if fa.read(_SLICE) != fb.read(_SLICE):
-                return False
-    return True
-
-
 def same_content(a, b):
-    """'Is this the same file' test for the reuse rule.
-
-    Same size and the same whole-second mtime (copy2 keeps it, so this is the
-    usual "collected before" case): three 256 KB slices are compared, fast even
-    for hundreds of textures. Other mtime: a full hash up to 16 MB, three 4 MB
-    slices above.
-    """
+    """Reuse a destination only after comparing every byte of both files."""
     try:
         sa, sb = os.stat(a), os.stat(b)
-    except OSError:
-        return False
-    if os.path.isdir(a) or os.path.isdir(b):
-        return False
-    if sa.st_size != sb.st_size:
-        return False
-    try:
-        if int(sa.st_mtime) == int(sb.st_mtime):
-            return _same_slices(a, b, sa.st_size)
-        return _digest(a, sa.st_size) == _digest(b, sb.st_size)
+        if not (stat.S_ISREG(sa.st_mode) and stat.S_ISREG(sb.st_mode)):
+            return False
+        if sa.st_size != sb.st_size:
+            return False
+        if sa.st_ino and os.path.samestat(sa, sb):
+            return True
+        with open(a, "rb") as fa, open(b, "rb") as fb:
+            remaining = sa.st_size
+            while remaining:
+                block = fa.read(min(remaining, _CHUNK))
+                if not block or block != fb.read(len(block)):
+                    return False
+                remaining -= len(block)
+            return not fa.read(1) and not fb.read(1) and all(
+                os.fstat(f.fileno()).st_mtime_ns == before.st_mtime_ns
+                for f, before in ((fa, sa), (fb, sb)))
     except OSError:
         return False
 
@@ -539,10 +516,10 @@ def copy_file(src, dst, progress=None, cancelled=None):
     volumes, or if cloning fails, it is copied in 4 MB blocks that a cancel stops.
     """
     os.makedirs(os.path.dirname(dst), exist_ok=True)
-    tmp = dst + ".ik_tmp"
-    try:
-        if os.path.lexists(tmp):
-            os.remove(tmp)
+    # A private directory also gives clonefile a destination that does not
+    # exist. Another job or a real asset may already own dst + ".ik_tmp".
+    with tempfile.TemporaryDirectory(dir=os.path.dirname(dst), prefix=".ik-") as work:
+        tmp = os.path.join(work, "copy.ik_tmp")
         clone = _clonefile()
         if clone is not None and clone(os.fsencode(src), os.fsencode(tmp), 0) == 0:
             if progress is not None:
@@ -560,14 +537,10 @@ def copy_file(src, dst, progress=None, cancelled=None):
                     fo.write(block)
                     if progress is not None:
                         progress(len(block))
+        if cancelled is not None and cancelled():
+            raise KeyboardInterrupt("cancelled")
         shutil.copystat(src, tmp)
         os.replace(tmp, dst)
-    finally:
-        if os.path.lexists(tmp):
-            try:
-                os.remove(tmp)
-            except OSError:
-                pass
 
 
 def run_copy_jobs(jobs, progress=None, cancelled=None):

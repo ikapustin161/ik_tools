@@ -21,9 +21,11 @@ Works with OBJ lights exposing `areasize1` and `areasize2`, including compatible
 1. In the object-level Scene View select a Grid area light. The handles appear automatically.
 2. Drag a corner to widen the softbox, then Shift-click a surface to aim. For snapped rotation, start dragging the ring **before** pressing Shift.
 
+If a drag does nothing, check locks on the affected axes and their linked controls. Unlock them or drag one editable axis. A corner drag changes width and height together.
+
 ### Controls and shortcuts
 
-Windows bindings are for testing and remain unverified. LMB, MMB and RMB mean left, middle and right mouse buttons.
+On Mac use the macOS column. LMB, MMB and RMB mean left, middle and right mouse buttons.
 
 | macOS | Windows | Action |
 |---|---|---|
@@ -61,9 +63,11 @@ Install `ik_light_handles` using the [setup guide](../../README.md). [License](.
 1. В Scene View на уровне объектов выберите площадной свет Grid. Манипулятор появится автоматически.
 2. Потяните за угол рамки и укажите поверхность с зажатым Shift. Для вращения с шагом нажимайте Shift **после** начала перетаскивания кольца.
 
+Если свет не реагирует на перетаскивание, проверьте блокировки осей и связанных контролов. Снимите блокировку или переместите свет по доступной оси. Угловой манипулятор меняет ширину и высоту вместе.
+
 ### Управление и горячие клавиши
 
-Windows указан для предстоящей проверки. LMB, MMB и RMB означают левую, среднюю и правую кнопки мыши.
+На Mac используйте столбец macOS. LMB, MMB и RMB означают левую, среднюю и правую кнопки мыши.
 
 | macOS | Windows | Действие |
 |---|---|---|

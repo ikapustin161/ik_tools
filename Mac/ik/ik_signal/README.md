@@ -1,6 +1,6 @@
 # IK Signal
 
-[Русский](#русский) · 0.1.6 · Tested in Houdini FX 21.0.792 · macOS · Python 3.11.7 · PySide6
+[Русский](#русский) · 0.1.7 · Tested in Houdini FX 21.0.792 · macOS · Python 3.11.7 · PySide6
 
 Animate a parameter with a base curve and stacked modifiers.
 
@@ -23,9 +23,11 @@ Layer Noise, Sin, Bounce or other modifiers. Convert the result to keyframes for
 1. Right-click **Scale → IK Signal → Add Signal**. Use the label to target the whole tuple or a single field for one component.
 2. Raise **Max** or add **Noise** and increase **Variation**. New signals start with equal Min and Max and zero variation. Drag across the graph to check the motion.
 
+Unlock all affected axes before **Convert to Keyframes** or **Restore Signal**. If one axis is locked, the operation stops before changing the others. Save the scene after renaming a parent so the target path is current.
+
 ### Controls and shortcuts
 
-Windows bindings are for testing and remain unverified. LMB, MMB and RMB mean left, middle and right mouse buttons.
+On Mac use the macOS column. LMB, MMB and RMB mean left, middle and right mouse buttons.
 
 | macOS | Windows | Action |
 |---|---|---|
@@ -42,7 +44,7 @@ Install `ik_signal` using the [setup guide](../../README.md). [License](../../LI
 
 ## Русский
 
-**IK Signal** · 0.1.6 · Проверено в Houdini FX 21.0.792 · macOS · Python 3.11.7 · PySide6
+**IK Signal** · 0.1.7 · Проверено в Houdini FX 21.0.792 · macOS · Python 3.11.7 · PySide6
 
 Анимирует параметр с помощью базовой кривой и набора модификаторов.
 
@@ -65,9 +67,11 @@ Install `ik_signal` using the [setup guide](../../README.md). [License](../../LI
 1. Нажмите правой кнопкой на **Scale → IK Signal → Add Signal**. Щелчок по подписи выберет все компоненты, по отдельному полю — одну.
 2. Увеличьте **Max** или добавьте **Noise** и поднимите **Variation**. При создании Min и Max равны, а вариация нулевая. Проведите курсором по графику с зажатой кнопкой, чтобы увидеть движение.
 
+Перед **Convert to Keyframes** и **Restore Signal** разблокируйте все затронутые оси. Если одна ось заблокирована, остальные сохранят свои связи или ключи. После переименования родительской ноды сохраните сцену для обновления пути к цели.
+
 ### Управление и горячие клавиши
 
-Windows указан для предстоящей проверки. LMB, MMB и RMB означают левую, среднюю и правую кнопки мыши.
+На Mac используйте столбец macOS. LMB, MMB и RMB означают левую, среднюю и правую кнопки мыши.
 
 | macOS | Windows | Действие |
 |---|---|---|

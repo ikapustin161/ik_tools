@@ -2,7 +2,7 @@
 
 Tested in Houdini FX 21.0.792 · macOS · Python 3.11.7 · PySide6 · [Русский](#русский)
 
-Each tool has its own source folder and a matching JSON package. Open a tool below for screenshots, controls and a short walkthrough. IK Materials requires a compatible Redshift installation. Windows has not been verified.
+Each tool has its own source folder and a matching JSON package. Open a tool below for screenshots, controls and a short walkthrough. IK Materials requires a compatible Redshift installation.
 
 | Tool | Module | Purpose |
 |---|---|---|
@@ -14,6 +14,8 @@ Each tool has its own source folder and a matching JSON package. Open a tool bel
 | [IK Plane Image](ik/ik_planeImage/README.md) | `ik_planeImage` | Drop an image into a network to build a textured plane. |
 | [IK Signal](ik/ik_signal/README.md) | `ik_signal` | Animate a parameter with a base curve and stacked modifiers. |
 | [IK Snippets](ik/ik_snippets/README.md) | `ik_snippets` | Build a personal library of VEX snippets, node presets and notes. |
+
+**Updating to 1.0.5** · Back up your tools and Snippets library. Close Houdini, update the selected tool folders and their matching package files, then restart. Keep your user data and unrelated packages.
 
 ## Install one or more tools
 
@@ -68,7 +70,7 @@ Edit the Python, XML and panel files directly in a working copy. Test with a sep
 
 Проверено в Houdini FX 21.0.792 · macOS · Python 3.11.7 · PySide6
 
-У каждого инструмента есть папка с исходниками и одноимённый JSON. Нажмите на название, чтобы увидеть скриншоты, управление и пример работы. Для IK Materials нужен совместимый Redshift. Проверка на Windows ещё предстоит.
+У каждого инструмента есть папка с исходниками и одноимённый JSON. Нажмите на название, чтобы увидеть скриншоты, управление и пример работы. Для IK Materials нужен совместимый Redshift.
 
 | Инструмент | Модуль | Для чего |
 |---|---|---|
@@ -80,6 +82,8 @@ Edit the Python, XML and panel files directly in a working copy. Test with a sep
 | [IK Plane Image](ik/ik_planeImage/README.md#русский) | `ik_planeImage` | Создаёт плоскость с текстурой при перетаскивании изображения в сеть. |
 | [IK Signal](ik/ik_signal/README.md#русский) | `ik_signal` | Анимирует параметр с помощью базовой кривой и набора модификаторов. |
 | [IK Snippets](ik/ik_snippets/README.md#русский) | `ik_snippets` | Личная библиотека фрагментов VEX, пресетов нод и заметок. |
+
+**Обновление до 1.0.5** · Сохраните копии плагинов и библиотеки Snippets. Закройте Houdini, обновите папки нужных инструментов и соответствующие файлы пакетов, затем перезапустите Houdini. Сохраните пользовательские данные и остальные пакеты.
 
 ### Установка одного или нескольких плагинов
 

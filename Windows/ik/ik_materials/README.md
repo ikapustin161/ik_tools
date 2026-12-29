@@ -23,6 +23,8 @@ Create OpenPBR or Incandescent builders, save a builder as a template, or apply 
 1. Open **IK Materials** as a pane tab. Right-click the list and choose **New Material → OpenPBR**. Rename the material with F2.
 2. Select geometry, choose the material and use **Apply to Selection**. Double-click to edit the shader while keeping the main Network Editor in place.
 
+Replace matches complete material names in VEX. Replacing `Coat` leaves `Coat-wet` alone. Unlock protected assignments before replacing. If a dynamic expression still uses the original material, review the skipped references before deleting it.
+
 ### Controls and shortcuts
 
 Use the Windows column. Some shortcuts depend on pane focus and your key map. LMB, MMB and RMB mean left, middle and right mouse buttons.
@@ -66,6 +68,8 @@ Requires Redshift. Install `ik_materials` using the [setup guide](../../README.m
 
 1. Откройте вкладку **IK Materials**. Нажмите правой кнопкой в списке, выберите **New Material → OpenPBR** и переименуйте материал через F2.
 2. Выделите геометрию, выберите материал и нажмите **Apply to Selection**. Двойной щелчок откроет шейдер, сохранив текущую сеть в основном редакторе.
+
+При замене `Coat` ссылка на `Coat-wet` в VEX сохраняется. Перед заменой снимите блокировки с назначений. Если выражение по-прежнему использует исходный материал, проверьте пропущенные ссылки перед его удалением.
 
 ### Управление и горячие клавиши
 

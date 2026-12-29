@@ -614,7 +614,7 @@ def hidden_users(mats, evaluate=True):
     if not snippets:
         return snippets, dynamic
     alternatives = "|".join(re.escape(p) for p in sorted(snippets, key=len, reverse=True))
-    rx = re.compile("(%s)(?![A-Za-z0-9_])" % alternatives)
+    rx = _material_pattern(alternatives)
     for node in hou.node("/").allSubChildren(recurse_in_locked_nodes=False):
         for pname in SNIPPET_PARMS:
             parm = node.parm(pname)
@@ -642,6 +642,11 @@ def hidden_users(mats, evaluate=True):
             if target is not None and target.path() in dynamic:
                 dynamic[target.path()].append(parm)
     return snippets, dynamic
+
+
+def _material_pattern(alternatives):
+    """Match complete absolute node names, including dotted and dashed names."""
+    return re.compile(r"(?<![\w./-])(%s)(?![\w.-])" % alternatives)
 
 
 def snippet_users(mats):
@@ -681,11 +686,22 @@ def replace(old, new):
     if old == new:
         return result
     old_path, new_path = old.path(), new.path()
-    rx = re.compile("%s(?![A-Za-z0-9_])" % re.escape(old_path))
+    rx = _material_pattern(re.escape(old_path))
     parms = [p for p in old.parmsReferencingThis() if not _inside(p.node(), old_path)]
     snippets, dynamic = hidden_users([old])
     snippets = snippets[old_path]
     result["skipped"] = len(dynamic[old_path])
+    # Stop before modifying any assignments if a destination is locked.
+    targets = list(parms)
+    for node in snippets:
+        for name in SNIPPET_PARMS:
+            p = node.parm(name)
+            if p is not None and rx.search(_raw_text(p)):
+                targets.append(p)
+    locked = sum(p.isLocked() for p in targets)
+    if locked:
+        result["skipped"] += locked
+        return result
     with hou.undos.group("ik_materials: Replace Material"):
         for parm in parms:
             if _is_dynamic(parm):

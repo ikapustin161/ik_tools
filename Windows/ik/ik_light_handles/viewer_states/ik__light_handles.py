@@ -148,6 +148,9 @@ def _write_parms(pairs):
     """
     changed = [(parm, value) for parm, value in pairs if parm.eval() != value]
     for parm, _ in changed:
+        # A drag can edit multiple axes or write through to an IK control.
+        if parm.isLocked() or _source_parm(parm).isLocked():
+            raise hou.OperationFailed(parm.name() + " is locked")
         if _is_expression_driven(parm):
             raise hou.OperationFailed(parm.name() + " is driven by an expression")
     auto_key = _auto_key()

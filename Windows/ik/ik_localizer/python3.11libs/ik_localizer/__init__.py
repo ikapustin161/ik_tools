@@ -1,5 +1,5 @@
 """IK Localizer: check and collect the files and node paths of a Houdini scene."""
-__version__ = "0.1.2"
+__version__ = "0.1.3"
 
 
 def show():

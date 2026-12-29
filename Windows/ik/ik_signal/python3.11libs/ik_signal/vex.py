@@ -232,13 +232,18 @@ if (ik_i("steptn", ts)) {
 }
 float out[];
 resize(out, IK_N);
-for (int c = 0; c < IK_N; c++) out[c] = ik_fc("orig", c, ts);
-if (ik_i("enable", ts)) {
+if (!ik_i("enable", ts)) {
+    for (int c = 0; c < IK_N; c++) out[c] = ik_fc("orig", c, ts);
+} else {
     int ign = ik_i("ignorekeys", ts);
     float kb = ik_base_k(fr, ts);
     float d[];
     resize(d, IK_N);
-    for (int c = 0; c < IK_N; c++) d[c] = (ik_fc("maxv", c, ts) - ik_fc("minv", c, ts)) * kb;
+    for (int c = 0; c < IK_N; c++) {
+        float low = ik_fc("minv", c, ts);
+        out[c] = ign ? low : ik_fc("orig", c, ts);
+        d[c] = (ik_fc("maxv", c, ts) - low) * kb;
+    }
     int n = ik_i("mods", ts);
     for (int k = 1; k <= n; k++) {
         string i = itoa(k);
@@ -251,10 +256,37 @@ if (ik_i("enable", ts)) {
         int pos = ik_i("mpos" + i, ts), neg = ik_i("mneg" + i, ts);
         float scale = ik_f("mstrength" + i, ts) * ik_sot(i, fr, ts);
         float sv = ik_i("mstepvon" + i, ts) ? ik_f("mstepv" + i, ts) : 0.0;
+        // Noise changes its seed per channel, but shares the time and shape settings.
+        float nx = 0, ny = 0, seed = 0, bias = 0;
+        int noise_type = 0, circular = 0;
+        if (type == 0) {
+            float spd = ik_f("mspeed" + i, ts);
+            seed = ik_i("mseed" + i, ts) * 1.618;
+            noise_type = ik_i("mnoise" + i, ts);
+            bias = ik_f("mbias" + i, ts);
+            if (ik_i("mtremapon" + i, ts)) nx = ik_f("mtremap" + i, ts) * spd;
+            else {
+                float f = fm - ik_f("moffset" + i, ts);
+                float loop = ik_f("mloop" + i, ts);
+                if (loop > 0.0) {
+                    float a = IK_PI2 * f / loop;
+                    float r = loop / sr * spd / IK_PI2;
+                    nx = r * cos(a);
+                    ny = r * sin(a);
+                    circular = 1;
+                } else nx = f / sr * spd;
+            }
+        }
         float h = 0.0;
         for (int c = 0; c < IK_N; c++) {
             if (c == 0 || per_comp) {
-                h = ik_shape(i, c, fm, ts, sr, len);
+                if (type == 0) {
+                    float z = seed + c * 7.31 + 0.5;
+                    vector pt = circular ? set(nx, ny, z) : set(nx, z, 0.37);
+                    float w = ik_noise(noise_type, pt);
+                    if (bias != 0.0) w = sign(w) * pow(abs(w), pow(4.0, -bias));
+                    h = 0.5 + 0.5 * w;
+                } else h = ik_shape(i, c, fm, ts, sr, len);
                 if (remap) h = ik_r("mremap" + i, h, ts);
             }
             float m = (pos && neg) ? 2.0 * h - 1.0 : (pos ? h : (neg ? -h : 0.0));
@@ -268,7 +300,7 @@ if (ik_i("enable", ts)) {
     for (int c = 0; c < IK_N; c++) {
         float dd = d[c];
         if (gs > 0.0) dd = rint(dd / gs) * gs;
-        out[c] = (ign ? ik_fc("minv", c, ts) : out[c]) + vol * dd;
+        out[c] += vol * dd;
     }
 }
 #if IK_KIND == 1

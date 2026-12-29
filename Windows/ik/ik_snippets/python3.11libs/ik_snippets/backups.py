@@ -15,6 +15,7 @@ import json
 import os
 import shutil
 import tempfile
+import unicodedata
 import zipfile
 import re
 from pathlib import PureWindowsPath
@@ -183,7 +184,7 @@ def restore(library_path, zip_path):
                 raise ValueError("unexpected file in the backup: %s" % name)
 
         # Check the data before touching the current library or its presets.
-        if len({n.casefold() for n in names}) != len(names):
+        if len({unicodedata.normalize("NFC", n).casefold() for n in names}) != len(names):
             raise ValueError("Duplicate files in the backup")
         data = json.loads(archive.read(library_name).decode("utf-8"))
         if not isinstance(data, dict) or not any(k in data for k in ("wrangles", "notes", "presets")):

@@ -23,9 +23,11 @@ Filter with **Problems**. **Locate All** previews copies and relinks. **Make Rel
 1. Save a copy of the scene and open **IK Localizer**. Refresh the list, then double-click a red row to find the node. Restore or relink missing files first.
 2. Choose the project root, review the **Locate All** plan and confirm only the files you want. Save and reopen the scene to check the paths. Undo cannot remove files already copied to disk.
 
+Use a pattern such as `snow-$F4.exr` for a sequence that crosses zero. Check the first and last frame and any gaps. Reuse compares entire files, which can take longer on network storage. Cancelling protects the current file until it is replaced. Files already copied stay on disk.
+
 ### Controls and shortcuts
 
-Windows bindings are for testing and remain unverified. LMB, MMB and RMB mean left, middle and right mouse buttons.
+On Mac use the macOS column. LMB, MMB and RMB mean left, middle and right mouse buttons.
 
 | macOS | Windows | Action |
 |---|---|---|
@@ -65,9 +67,11 @@ Install `ik_localizer` using the [setup guide](../../README.md). [License](../..
 1. Сохраните копию сцены и откройте **IK Localizer**. Обновите список и дважды нажмите на красную строку для перехода к ноде. Сначала найдите или замените потерянные файлы.
 2. Выберите корневую папку проекта, проверьте план **Locate All** и подтвердите нужные файлы. Сохраните и заново откройте сцену для проверки. Undo не удалит уже скопированные файлы с диска.
 
+Для последовательности с кадрами до и после нуля подойдёт шаблон `snow-$F4.exr`. Проверьте границы диапазона и пропуски. Перед повторным использованием файлы сравниваются целиком. На сетевом диске это может занять больше времени. При отмене до замены текущего файла сохраняется его прежняя версия. Уже скопированные файлы остаются на диске.
+
 ### Управление и горячие клавиши
 
-Windows указан для предстоящей проверки. LMB, MMB и RMB означают левую, среднюю и правую кнопки мыши.
+На Mac используйте столбец macOS. LMB, MMB и RMB означают левую, среднюю и правую кнопки мыши.
 
 | macOS | Windows | Действие |
 |---|---|---|

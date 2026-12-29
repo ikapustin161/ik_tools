@@ -21,9 +21,11 @@ Drop several files to lay them out side by side. A saved scene uses `$HIP/tex`. 
 1. Save a scene, open a Network Editor and drag a PNG from Finder into an empty SOP network. Inspect the four nodes shown above.
 2. For a separate geometry object, drop the file at OBJ level. An unsaved scene references the original file. Houdini runs the first external drop hook on its search path, so check hook order if another tool intercepts the drop.
 
+An existing texture in `$HIP/tex` sets the aspect ratio of the plane. If a folder occupies the file name or the texture cannot be read, fix the conflict and drop the image again.
+
 ### Controls and shortcuts
 
-Windows bindings are for testing and remain unverified. LMB, MMB and RMB mean left, middle and right mouse buttons.
+On Mac use the macOS column. LMB, MMB and RMB mean left, middle and right mouse buttons.
 
 | macOS | Windows | Action |
 |---|---|---|
@@ -60,9 +62,11 @@ Install `ik_planeImage` using the [setup guide](../../README.md). [License](../.
 1. Сохраните сцену, откройте Network Editor и перетащите PNG из Finder в пустую SOP-сеть. Проверьте четыре ноды, показанные выше.
 2. Для отдельного объекта геометрии бросьте файл на уровне OBJ. В несохранённой сцене остаётся ссылка на оригинал. Houdini запускает первый обработчик внешнего перетаскивания в пути поиска. Если файл перехватывает другой инструмент, проверьте порядок обработчиков.
 
+Пропорции плоскости задаёт фактическая текстура из `$HIP/tex`. Если место файла занимает папка или текстура не читается, устраните конфликт и снова перетащите изображение.
+
 ### Управление и горячие клавиши
 
-Windows указан для предстоящей проверки. LMB, MMB и RMB означают левую, среднюю и правую кнопки мыши.
+На Mac используйте столбец macOS. LMB, MMB и RMB означают левую, среднюю и правую кнопки мыши.
 
 | macOS | Windows | Действие |
 |---|---|---|

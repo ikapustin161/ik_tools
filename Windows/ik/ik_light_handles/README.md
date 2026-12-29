@@ -14,12 +14,16 @@ Grab the yellow frame to size an area light. Use the axis arrows to move it and 
 
 ### Features
 
+If an older RS_Area_OBJ_Handles package is installed, move its JSON outside the packages folder and restart Houdini. Both tools respond to the same selection.
+
 Works with OBJ lights exposing `areasize1` and `areasize2`, including compatible Redshift lights. Rectangles and discs get resize handles. A Look At constraint disables manual rotation and aiming.
 
 ### Quick start
 
 1. In the object-level Scene View select a Grid area light. The handles appear automatically.
 2. Drag a corner to widen the softbox, then Shift-click a surface to aim. For snapped rotation, start dragging the ring **before** pressing Shift.
+
+If a drag does nothing, check locks on the affected axes and their linked controls. Unlock them or drag one editable axis. A corner drag changes width and height together.
 
 ### Controls and shortcuts
 
@@ -54,12 +58,16 @@ Install `ik_light_handles` using the [setup guide](../../README.md). [License](.
 
 ### Возможности
 
+Если установлен старый пакет RS_Area_OBJ_Handles, перенесите его JSON за пределы папки packages и перезапустите Houdini. Оба инструмента реагируют на выбор одного и того же света.
+
 Подходят источники OBJ с параметрами `areasize1` и `areasize2`, в том числе совместимые источники Redshift. Рамка размера есть у прямоугольников и дисков. При заданном Look At ручное вращение и наведение отключены.
 
 ### Как пользоваться
 
 1. В Scene View на уровне объектов выберите площадной свет Grid. Манипулятор появится автоматически.
 2. Потяните за угол рамки и укажите поверхность с зажатым Shift. Для вращения с шагом нажимайте Shift **после** начала перетаскивания кольца.
+
+Если свет не реагирует на перетаскивание, проверьте блокировки осей и связанных контролов. Снимите блокировку или переместите свет по доступной оси. Угловой манипулятор меняет ширину и высоту вместе.
 
 ### Управление и горячие клавиши
 

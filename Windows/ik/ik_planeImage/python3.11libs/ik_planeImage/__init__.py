@@ -3,4 +3,4 @@
 plane.py builds the plane (no UI, runs in hython too); drop.py is the drop hook that
 scripts/externaldragdrop.py calls."""
 
-__version__ = "0.1.1"
+__version__ = "0.1.2"

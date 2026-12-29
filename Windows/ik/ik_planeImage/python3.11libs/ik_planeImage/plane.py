@@ -76,7 +76,9 @@ def localize(source):
     folder = os.path.join(hou.getenv("HIP"), TEX_FOLDER)
     target = os.path.join(folder, file_name)
     hip_path = "$HIP/%s/%s" % (TEX_FOLDER, file_name)
-    if os.path.exists(target):
+    if os.path.lexists(target):
+        if not os.path.isfile(target):
+            raise OSError("the texture destination is not a file")
         return hip_path, "found"
     os.makedirs(folder, exist_ok=True)
     shutil.copy2(source, target)
@@ -142,6 +144,17 @@ def create_planes(paths, network, position):
         except OSError as error:
             report["failed"].append((path, "copy to $HIP/%s failed: %s" % (TEX_FOLDER, error)))
             continue
+        if state == "found":
+            # Use the dimensions of the texture the shader will actually read.
+            existing = os.path.join(hou.getenv("HIP"), TEX_FOLDER, os.path.basename(path))
+            try:
+                width, height = hou.imageResolution(existing)
+            except hou.Error:
+                report["failed"].append((path, "cannot read existing texture: " + existing))
+                continue
+            if width <= 0 or height <= 0:
+                report["failed"].append((path, "existing texture has no size: " + existing))
+                continue
         report[state].append(path)
 
         size = plane_size(width, height)

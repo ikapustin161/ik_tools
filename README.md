@@ -6,7 +6,7 @@ Eight independent tools for animation, lighting, materials and scene preparation
 
 Install or remove tools · [macOS](Mac/README.md) · [Windows](Windows/README.md) · [License](LICENSE)
 
-Choose **IK-Tools-Mac.zip** or **IK-Tools-Windows.zip** under Releases. Install one pack per machine. Windows checks use Houdini 21.0.792 with hython and offscreen Qt. Live viewport interaction still needs manual verification. The illustrations below show macOS.
+Choose **IK-Tools-Mac.zip** or **IK-Tools-Windows.zip** under Releases. Install one pack per machine. Windows tests include hython, mouse input in Houdini Indie 21.0.792, viewport light handles and drag and drop from File Explorer. The illustrations below show macOS.
 
 ### [IK Timeline](Mac/ik/ik_timeline/README.md)
 
@@ -76,6 +76,27 @@ Build a personal library of VEX snippets, node presets and notes.
 
 ---
 
+## Changes since the first commit
+
+- **1.0.0 · fe387fb** — Initial Mac pack with eight independent Houdini tools.
+- **1.0.1 · 746af2b** — Added IK Controls examples and opening instructions for each tool.
+- **1.0.2 · 59d4d6a** — Added the Windows pack and guides, Windows path handling in Localizer, safer Snippets writes and Timeline shortcuts across keyboard layouts.
+- **1.0.5** — Includes the intervening Windows fixes and the following updates for both platforms. Versions 1.0.3 and 1.0.4 were internal builds.
+
+### Fixes
+
+- **Light Handles** checks locks on the affected axes and their referenced controls before a drag changes values.
+- **Localizer** distinguishes a minus sign from a separator before a frame number, finds Unicode sequences inside folders with brackets and compares entire files before reuse. A private copy location protects neighbouring files. On Mac, cancellation is checked after an APFS clone and before replacement.
+- **Materials** distinguishes full VEX paths such as `Coat` and `Coat-wet`. Locked assignments stop replacement before any edit.
+- **Plane Image** detects folders occupying a texture path and sizes the plane to the texture actually used. Windows also handles Explorer drops into floating network editors.
+- **Signal** checks locks before baking or restoring a channel group, follows renamed parents when the original path is reused and shares noise settings across components.
+- **Snippets** restores wrangle values locally without writing through to linked controls. Backup restore rejects conflicting preset names, including case and Unicode normalization collisions.
+- **Controls and Timeline** have updated guides and additional tests for animation, linked parameters, duplicated objects and fractional keyframes.
+
+### Verification
+
+Houdini 21.0.792 with Redshift. All 80 scenarios from ten independent rounds passed on both systems after fixes, along with 36 earlier checks per system and two additional Mac checks. The final runs used hython. Interactive mouse tests were performed on earlier builds. The separate Windows Signal benchmark took 77 µs per signal per frame against a target below 60 µs. Removal took 5.2 ms against a target below 6 ms.
+
 ## Русский
 
 Houdini 21.0.792 · macOS / Windows · Python 3.11.7 · PySide6
@@ -84,7 +105,7 @@ Houdini 21.0.792 · macOS / Windows · Python 3.11.7 · PySide6
 
 Установка и удаление · [macOS](Mac/README.md#русский) · [Windows](Windows/README.md#русский) · [Лицензия](LICENSE)
 
-В разделе Releases выберите **IK-Tools-Mac.zip** или **IK-Tools-Windows.zip** для своей системы. На Windows тесты выполнены в Houdini 21.0.792 через hython и Qt вне экрана. Работу в интерактивном вьюпорте ещё предстоит проверить вручную. Иллюстрации ниже сделаны на macOS.
+В разделе Releases выберите **IK-Tools-Mac.zip** или **IK-Tools-Windows.zip** для своей системы. На Windows проверены hython, работа мышью в Houdini Indie 21.0.792, манипуляторы света во вьюпорте и перенос файлов из Проводника. Иллюстрации ниже сделаны на macOS.
 
 ### [IK Timeline](Mac/ik/ik_timeline/README.md#русский)
 
@@ -151,3 +172,24 @@ Houdini 21.0.792 · macOS / Windows · Python 3.11.7 · PySide6
 <a href="Mac/ik/ik_snippets/README.md#русский"><img src="Mac/ik/ik_snippets/preview.png" width="860" alt="IK Snippets"></a>
 
 [К началу](#ik-tools-for-houdini)
+
+## Изменения с первого коммита
+
+- **1.0.0 · fe387fb** — Первый набор из восьми инструментов для Mac.
+- **1.0.1 · 746af2b** — Добавлены примеры IK Controls и инструкции по открытию каждого плагина.
+- **1.0.2 · 59d4d6a** — Вышел Windows-пакет с инструкциями. Доработаны пути в Localizer, запись библиотеки Snippets и горячие клавиши Timeline при смене раскладки.
+- **1.0.5** — Включены исправления внутренних Windows-сборок 1.0.3 и 1.0.4, обновлены обе платформы.
+
+### Исправления
+
+- **Light Handles** проверяет блокировки осей и связанных контролов до изменения размера или положения света.
+- **Localizer** различает дефис и знак отрицательного кадра, находит последовательности со сложными символами в папках со скобками, сравнивает файлы целиком. Временная копия больше не затирает соседний файл. На Mac отмена проверяется и после быстрого клонирования APFS до замены файла.
+- **Materials** сохраняет ссылку на `Coat-wet` при замене `Coat` в VEX. Заблокированное назначение останавливает замену до первой правки.
+- **Plane Image** обнаруживает папку на месте текстуры и выставляет пропорции по фактически подключённой картинке. В Windows исправлен перенос из Проводника в плавающий Network Editor.
+- **Signal** проверяет блокировки каналов перед запеканием и восстановлением. Сохраняет привязку при переименовании родителя и повторном использовании старого пути. Общие параметры шума считываются один раз для всех компонент.
+- **Snippets** восстанавливает параметры врангла без изменения внешних контролов. При конфликте имён пресетов из-за регистра или разных представлений Unicode восстановление прерывается до замены библиотеки.
+- **Controls и Timeline** получили обновлённые инструкции и проверки анимации, связей, копий объектов и дробных ключей.
+
+### Проверка
+
+Houdini 21.0.792 с Redshift. После исправлений на каждой платформе прошли 80 сценариев десяти независимых раундов и 36 прежних проверок. На Mac дополнительно прошли две проверки. Финальные прогоны выполнены через hython. Действия мышью проверялись на предыдущих сборках. Отдельный замер Signal на Windows показал 77 мкс на сигнал за кадр при цели менее 60 мкс. Удаление заняло 5,2 мс при цели менее 6 мс.

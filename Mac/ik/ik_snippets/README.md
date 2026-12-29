@@ -21,9 +21,11 @@ Organize entries into categories. Reuse wrangles and presets from the Tab menu. 
 1. Open **Snippets Library → Wrangles**. Enter a name, choose Point, type `@P.y += 1;` and choose **Save New**.
 2. Drag the entry into a SOP network to create a wrangle. Use **Preferences → Back Up Now** before moving the library. Keep its JSON and presets folder together.
 
+**Revert** restores a stored value locally on the wrangle. An external control keeps its value. Use distinct preset names in backup archives, including differences beyond letter case. A conflicting archive is rejected before the library changes.
+
 ### Controls and shortcuts
 
-Windows bindings are for testing and remain unverified. LMB, MMB and RMB mean left, middle and right mouse buttons.
+On Mac use the macOS column. LMB, MMB and RMB mean left, middle and right mouse buttons.
 
 | macOS | Windows | Action |
 |---|---|---|
@@ -60,9 +62,11 @@ Install `ik_snippets` using the [setup guide](../../README.md). [License](../../
 1. Откройте **Snippets Library → Wrangles**. Задайте имя, выберите Point, введите `@P.y += 1;` и нажмите **Save New**.
 2. Перетащите запись в SOP-сеть, чтобы создать врангл. Перед переносом библиотеки нажмите **Preferences → Back Up Now**. Храните JSON и папку presets вместе.
 
+**Revert** восстанавливает значение в самом врангле. Внешний контрол сохраняет своё значение. Давайте пресетам имена, которые различаются и без учёта регистра. При конфликте имён восстановление прерывается до изменения библиотеки.
+
 ### Управление и горячие клавиши
 
-Windows указан для предстоящей проверки. LMB, MMB и RMB означают левую, среднюю и правую кнопки мыши.
+На Mac используйте столбец macOS. LMB, MMB и RMB означают левую, среднюю и правую кнопки мыши.
 
 | macOS | Windows | Действие |
 |---|---|---|

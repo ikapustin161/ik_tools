@@ -1,6 +1,6 @@
 # IK Plane Image
 
-[Русский](#русский) · 0.1.1 · Automated checks · Houdini 21.0.792 · Windows · Python 3.11.7 · PySide6 6.5.3
+[Русский](#русский) · 0.1.2 · Automated checks · Houdini 21.0.792 · Windows · Python 3.11.7 · PySide6 6.5.3
 
 Drop an image into a network to build a textured plane.
 
@@ -14,12 +14,16 @@ Each image becomes an editable Grid → Reverse → UV Texture → UV Quick Shad
 
 ### Features
 
+Both docked and floating Network Editors accept images. Keep the module’s uiready.py when installing. It handles drops in floating windows.
+
 Drop several files to lay them out side by side. A saved scene uses `$HIP/tex`. An existing file with the same name is reused, even if its contents differ. Rename conflicting images first.
 
 ### Quick start
 
 1. Save a scene, open a Network Editor and drag a PNG from File Explorer into an empty SOP network. Inspect the four nodes shown above.
 2. For a separate geometry object, drop the file at OBJ level. An unsaved scene references the original file. Houdini runs the first external drop hook on its search path, so check hook order if another tool intercepts the drop.
+
+An existing texture in `$HIP/tex` sets the aspect ratio of the plane. If a folder occupies the file name or the texture cannot be read, fix the conflict and drop the image again.
 
 ### Controls and shortcuts
 
@@ -39,7 +43,7 @@ Install `ik_planeImage` using the [setup guide](../../README.md). [License](../.
 
 ## Русский
 
-**IK Plane Image** · 0.1.1 · Автотесты · Houdini 21.0.792 · Windows · Python 3.11.7 · PySide6 6.5.3
+**IK Plane Image** · 0.1.2 · Автотесты · Houdini 21.0.792 · Windows · Python 3.11.7 · PySide6 6.5.3
 
 Создаёт плоскость с текстурой при перетаскивании изображения в сеть.
 
@@ -53,12 +57,16 @@ Install `ik_planeImage` using the [setup guide](../../README.md). [License](../.
 
 ### Возможности
 
+Изображения можно переносить в закреплённый и плавающий Network Editor. Для плавающих окон при установке сохраните файл uiready.py в папке модуля.
+
 Несколько файлов выстраиваются в ряд. В сохранённой сцене текстуры берутся из `$HIP/tex`. Если имя совпадает, используется уже лежащий там файл, даже при другом содержимом. Заранее переименуйте такие картинки.
 
 ### Как пользоваться
 
 1. Сохраните сцену, откройте Network Editor и перетащите PNG из Проводника в пустую SOP-сеть. Проверьте четыре ноды, показанные выше.
 2. Для отдельного объекта геометрии бросьте файл на уровне OBJ. В несохранённой сцене остаётся ссылка на оригинал. Houdini запускает первый обработчик внешнего перетаскивания в пути поиска. Если файл перехватывает другой инструмент, проверьте порядок обработчиков.
+
+Пропорции плоскости задаёт фактическая текстура из `$HIP/tex`. Если место файла занимает папка или текстура не читается, устраните конфликт и снова перетащите изображение.
 
 ### Управление и горячие клавиши
 

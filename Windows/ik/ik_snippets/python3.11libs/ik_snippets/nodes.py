@@ -79,6 +79,13 @@ def capture_channels(node):
     return channels
 
 
+def _set_local(parm, value):
+    """Reverting a library item must not write through to external controls."""
+    if parm.getReferencedParm() != parm:
+        parm.deleteAllKeyframes()
+    parm.set(value, follow_parm_reference=False)
+
+
 def apply_channels(node, channels):
     """Put stored channel values on the wrangle's parameters of the same names. A value that
     no longer fits (the code changed) is skipped: the default stays."""
@@ -90,7 +97,7 @@ def apply_channels(node, channels):
             if isinstance(stored, dict) and "ramp" in stored:
                 ramp = stored["ramp"]
                 values = [tuple(v) if isinstance(v, list) else v for v in ramp["values"]]
-                parm_tuple[0].set(hou.Ramp(
+                _set_local(parm_tuple[0], hou.Ramp(
                     [getattr(hou.rampBasis, b) for b in ramp["basis"]], ramp["keys"], values))
             elif isinstance(stored, list):
                 for parm, value in zip(parm_tuple, stored):
@@ -98,7 +105,7 @@ def apply_channels(node, channels):
                         parm.setExpression(value["expression"], getattr(
                             hou.exprLanguage, value.get("language", "Hscript")))
                     else:
-                        parm.set(value)
+                        _set_local(parm, value)
         except (hou.Error, TypeError, ValueError, AttributeError, KeyError):
             continue
 
@@ -148,10 +155,10 @@ def fill_wrangle(node, entry):
     for parm_name, value in type_parms.items():
         parm = node.parm(parm_name)
         if parm is not None:
-            parm.set(value)
+            _set_local(parm, value)
     snippet_parm = node.parm("snippet")
     if snippet_parm is not None:
-        snippet_parm.set(entry.get("code", ""))
+        _set_local(snippet_parm, entry.get("code", ""))
         # same as the "create spare parameters from ch() calls" button next to the VEXpression
         # field (it adds the missing ones and leaves the others)
         try:

@@ -27,6 +27,8 @@ In Dope Sheet, the staggered tracks show when Orbit, Camera and Focus start movi
 1. Add **IK Timeline** as a pane tab. Select an animated object and frame its channels with **Shift+H**.
 2. In **Dope Sheet**, drag the keys to adjust timing. Switch to **F-Curve** and drag a handle to change the acceleration. Keep the pointer over the panel while using shortcuts.
 
+Use fractional frames to preserve timing when scaling keys. To stagger tracks, check the top-to-bottom order first. Repeating the operation measures offsets from the earliest start.
+
 ### Controls and shortcuts
 
 Use the Windows column. Some shortcuts depend on pane focus and your key map. LMB, MMB and RMB mean left, middle and right mouse buttons.
@@ -77,6 +79,8 @@ Install `ik_timeline` using the [setup guide](../../README.md). [License](../../
 
 1. Добавьте вкладку **IK Timeline**. Выберите анимированный объект и нажмите **Shift+H**, чтобы увидеть все каналы.
 2. В **Dope Sheet** перетащите ключи по времени. Переключитесь в **F-Curve** и потяните за ручку касательной, чтобы изменить ускорение. Для горячих клавиш держите курсор над панелью.
+
+При масштабировании ключей оставьте дробные кадры для точного тайминга. Перед сдвигом дорожек проверьте их порядок сверху вниз. При повторном сдвиге отсчёт начинается с самого раннего ключа.
 
 ### Управление и горячие клавиши
 

@@ -1,5 +1,15 @@
 # IK Tools for Houdini
 
+Hi, I'm **Ilia Kapustin**, an Art Director & 3D Artist with 13+ years of experience in CGI and motion design for brands, campaigns and events.
+
+I created this collection of plugins to make my everyday work in Houdini easier and bring some of the tools and workflows I’ve grown to love in Cinema 4D into Houdini.
+
+All plugins come with editable source code. Feel free to explore, modify and adapt them to your own workflow. I only ask that you please don’t resell them in their original, unmodified form.
+
+I hope you find them as useful as I do.
+
+[Telegram](https://t.me/ikapustin_c4d) · [Instagram](https://www.instagram.com/ilia_kapustin/) · [Behance](https://www.behance.net/ikapustin)
+
 Houdini 21.0.792 · macOS / Windows · Python 3.11.7 · PySide6 · [Русский](#русский)
 
 Eight independent tools for animation, lighting, materials and scene preparation. Install just the ones you need. Every plugin includes editable source.
@@ -98,6 +108,16 @@ Build a personal library of VEX snippets, node presets and notes.
 Houdini 21.0.792 with Redshift. All 80 scenarios from ten independent rounds passed on both systems after fixes, along with 36 earlier checks per system and two additional Mac checks. The final runs used hython. Interactive mouse tests were performed on earlier builds. The separate Windows Signal benchmark took 77 µs per signal per frame against a target below 60 µs. Removal took 5.2 ms against a target below 6 ms.
 
 ## Русский
+
+Привет! Меня зовут **Илья Капустин**, я арт-директор и 3D-артист с более чем 13-летним опытом работы в CGI и моушн-дизайне для брендов, рекламных кампаний и мероприятий.
+
+Я создал эту коллекцию плагинов, чтобы облегчить себе повседневную работу в Houdini и привнести в неё некоторые инструменты и принципы работы, которые полюбились мне в Cinema 4D.
+
+Все плагины поставляются с открытым для редактирования исходным кодом. Вы можете изучать их, дорабатывать и адаптировать под собственные задачи. Единственная просьба — пожалуйста, не продавайте их в исходном, неизменённом виде.
+
+Надеюсь, они окажутся для вас такими же полезными, как и для меня.
+
+[Telegram](https://t.me/ikapustin_c4d) · [Instagram](https://www.instagram.com/ilia_kapustin/) · [Behance](https://www.behance.net/ikapustin)
 
 Houdini 21.0.792 · macOS / Windows · Python 3.11.7 · PySide6
 
